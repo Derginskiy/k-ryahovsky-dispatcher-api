@@ -1,0 +1,768 @@
+{
+  "info": {
+    "_postman_id": "3016f0d4-f7e0-4f77-95c5-21cc47dd92e2",
+    "name": "03 • Фотография обращения",
+    "description": "АРМ диспетчера УК. Выберите окружение UK и запустите в заданном порядке. Данные учебные. Положите test-image.png в рабочую папку Postman или укажите файл вручную.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://k-ryahovsky.xn--80ahdri7a.site"
+    }
+  ],
+  "item": [
+    {
+      "name": "Доступ и справочники",
+      "item": [
+        {
+          "name": "Версия приложения",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=pm.collectionVariables; [\"adm\",\"disp\",\"ticket\",\"newUser\",\"busy\",\"temporary\",\"trial\",\"linkedHouse\"].forEach(k=>v.unset(k));v.set(\"stamp\",String(Date.now()));v.set(\"userPhone\",\"+700\"+String(Date.now()).slice(-8));v.set(\"trialPass\",\"Kp9\"+pm.variables.replaceIn(\"{{$guid}}\"));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "const body=pm.response.json(), d=body.data;",
+                  "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
+                  "pm.test(\"Версия приложения\",()=>{pm.expect(Boolean(d.version===\"2.0\")).to.eql(true)});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Выбор дома",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/houses?page=1&per_page=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "houses"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "per_page",
+                  "value": "1"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "const body=pm.response.json(), d=body.data;",
+                  "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
+                  "pm.test(\"Выбор дома\",()=>{pm.expect(Boolean(d.length===1 && body.pagination.total>=1)).to.eql(true)});",
+                  "if(pm.response.code===200){v.set(\"house\",d[0].id);}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Тип обращения",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/appeal-types",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appeal-types"
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "const body=pm.response.json(), d=body.data;",
+                  "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
+                  "pm.test(\"Тип обращения\",()=>{pm.expect(Boolean(d.length>0)).to.eql(true)});",
+                  "if(pm.response.code===200){v.set(\"type\",d[0].id);}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Запрет анонимного просмотра",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/appeals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appeals"
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "const body=pm.response.json(), d=body.data;",
+                  "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(401);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Вход • диспетчер",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"{{dispatcherPhone}}\",\n  \"password\": \"{{dispatcherPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "const body=pm.response.json(), d=body.data;",
+                  "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
+                  "pm.test(\"Вход • диспетчер\",()=>{pm.expect(Boolean(d.token.length===64 && d.role===\"dispatcher\" && !!Date.parse(d.expires_at))).to.eql(true)});",
+                  "if(pm.response.code===200){v.set(\"disp\",d.token);v.set(\"dispId\",d.id);}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ограничение прав",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{disp}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "const body=pm.response.json(), d=body.data;",
+                  "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(403);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Активные бригады",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/executors?status=active",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "executors"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "active"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{disp}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "const body=pm.response.json(), d=body.data;",
+                  "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
+                  "pm.test(\"Активные бригады\",()=>{pm.expect(Boolean(d.length>0 && d.every(x=>x.status===\"active\"))).to.eql(true)});",
+                  "if(pm.response.code===200){v.set(\"crew\",d[0].id);}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Регистрация и обработка обращения",
+      "item": [
+        {
+          "name": "Срочная заявка на 24 часа",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/appeals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appeals"
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{disp}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"house_id\": {{house}},\n  \"type_id\": {{type}},\n  \"apartment\": \"12\",\n  \"priority\": \"urgent\",\n  \"source\": \"phone\",\n  \"applicant_name\": \"Учебный заявитель\",\n  \"applicant_phone\": \"+70000000001\",\n  \"description\": \"Протечка на лестничной площадке. Учебная заявка {{stamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "const body=pm.response.json(), d=body.data;",
+                  "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
+                  "pm.test(\"Срочная заявка на 24 часа\",()=>{pm.expect(Boolean(d.status===\"new\" && !d.overdue && Date.parse(d.deadline_at)-Date.parse(d.created_at)===86400000)).to.eql(true)});",
+                  "if(pm.response.code===201){v.set(\"ticket\",d.id);}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Чтение карточки",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/appeals/{{ticket}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appeals",
+                "{{ticket}}"
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{disp}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "const body=pm.response.json(), d=body.data;",
+                  "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
+                  "pm.test(\"Чтение карточки\",()=>{pm.expect(Boolean(d.id===id(\"ticket\"))).to.eql(true)});",
+                  "if(pm.response.code===200){if(d.id===id(\"ticket\") && d.description.includes(v.get(\"stamp\")))v.set(\"linkedHouse\",d.house_id);}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "До загрузки фото отсутствует",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/appeals/{{ticket}}/photo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appeals",
+                "{{ticket}}",
+                "photo"
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{disp}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "const body=pm.response.json(), d=body.data;",
+                  "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(404);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Загрузка PNG",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/appeals/upload",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appeals",
+                "upload"
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{disp}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "appeal_id",
+                  "value": "{{ticket}}",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": "test-image.png"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "pm.test(\"Пустое тело\",()=>pm.expect(pm.response.text()).to.eql(\"\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Путь выдачи",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/appeals/{{ticket}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appeals",
+                "{{ticket}}"
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{disp}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "const body=pm.response.json(), d=body.data;",
+                  "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
+                  "pm.test(\"Путь выдачи\",()=>{pm.expect(Boolean(d.photo_path===\"/appeals/\"+id(\"ticket\")+\"/photo\")).to.eql(true)});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Фотография защищена",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/appeals/{{ticket}}/photo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appeals",
+                "{{ticket}}",
+                "photo"
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "const body=pm.response.json(), d=body.data;",
+                  "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(401);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Получение PNG",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/appeals/{{ticket}}/photo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appeals",
+                "{{ticket}}",
+                "photo"
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{disp}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "pm.test(\"Получение PNG\",()=>{pm.expect(Boolean(pm.response.headers.get(\"Content-Type\").includes(\"image/png\") && pm.response.size().body>0)).to.eql(true)});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Отмена учебной заявки",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/appeals/{{ticket}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appeals",
+                "{{ticket}}"
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{disp}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "pm.test(\"Пустое тело\",()=>pm.expect(pm.response.text()).to.eql(\"\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Завершение сеанса",
+      "item": [
+        {
+          "name": "Выход диспетчера",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "logout"
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{disp}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "pm.test(\"Пустое тело\",()=>pm.expect(pm.response.text()).to.eql(\"\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Старый токен недействителен",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/appeals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appeals"
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{disp}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "const body=pm.response.json(), d=body.data;",
+                  "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(401);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});",
+                  "if(pm.response.code===401){[\"disp\",\"adm\",\"trial\",\"trialPass\"].forEach(k=>v.unset(k));}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

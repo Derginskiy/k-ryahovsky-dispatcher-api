@@ -1,0 +1,13 @@
+{
+    "name": "derginskiy/dispatcher-api",
+    "type": "project",
+    "description": "REST API диспетчера жилищной управляющей компании",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo_mysql": "*",
+        "ext-mbstring": "*",
+        "yiisoft/yii2": "^2.0.53",
+        "yidas/yii2-composer-bower-skip": "^2.0"
+    },
+    "config": {"allow-plugins": {"yiisoft/yii2-composer": true}}
+}

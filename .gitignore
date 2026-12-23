@@ -1,0 +1,11 @@
+/private/vendor/
+/private/runtime/
+/private/config/db.php
+/private/setup.php
+/private/*.zip
+/postman/UK.postman_environment.json
+.env
+*.log
+*.key
+*.pem
+.DS_Store

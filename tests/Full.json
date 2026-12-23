@@ -1,0 +1,1524 @@
+{
+  "collection": "Full",
+  "created": "2026-12-23T19:20:10.706Z",
+  "duration": 12284,
+  "requests": {
+    "total": 75,
+    "pending": 0,
+    "failed": 0
+  },
+  "assertions": {
+    "total": 189,
+    "pending": 0,
+    "failed": 0
+  },
+  "failures": 0,
+  "items": [
+    {
+      "n": 1,
+      "name": "Версия приложения",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/",
+      "http": 200,
+      "ms": 30,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Версия приложения",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "name": "Выбор дома",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/houses?page=1&per_page=1",
+      "http": 200,
+      "ms": 35,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Выбор дома",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "name": "Тип обращения",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/appeal-types",
+      "http": 200,
+      "ms": 77,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Тип обращения",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "name": "Запрет анонимного просмотра",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/appeals",
+      "http": 401,
+      "ms": 28,
+      "tests": [
+        {
+          "name": "HTTP 401",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "name": "Карточка жилого дома",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/houses/{{house}}",
+      "http": 200,
+      "ms": 37,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Карточка жилого дома",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "name": "Поиск по этажности",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/houses?floors_from=1&floors_to=50&building_type=panel",
+      "http": 200,
+      "ms": 87,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Поиск по этажности",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "name": "Обратный диапазон",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/houses?floors_from=5&floors_to=2",
+      "http": 422,
+      "ms": 85,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        },
+        {
+          "name": "Обратный диапазон",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "name": "Дробная страница",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/houses?page=1.5",
+      "http": 422,
+      "ms": 35,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "name": "Превышен размер страницы",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/houses?per_page=101",
+      "http": 422,
+      "ms": 32,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "name": "Неизвестный маршрут",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/absent",
+      "http": 404,
+      "ms": 30,
+      "tests": [
+        {
+          "name": "HTTP 404",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "name": "Некорректный JSON",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/login",
+      "http": 400,
+      "ms": 33,
+      "tests": [
+        {
+          "name": "HTTP 400",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "name": "Не JSON",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/login",
+      "http": 415,
+      "ms": 40,
+      "tests": [
+        {
+          "name": "HTTP 415",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "name": "Ошибки полей",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/register",
+      "http": 422,
+      "ms": 33,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        },
+        {
+          "name": "Ошибки полей",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "name": "CORS для POST",
+      "method": "OPTIONS",
+      "endpoint": "{{baseUrl}}/appeals",
+      "http": 200,
+      "ms": 35,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "CORS для POST",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "name": "Вход • администратор",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/login",
+      "http": 200,
+      "ms": 399,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Вход • администратор",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "name": "Вход • диспетчер",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/login",
+      "http": 200,
+      "ms": 336,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Вход • диспетчер",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "name": "Ограничение прав",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/users",
+      "http": 403,
+      "ms": 36,
+      "tests": [
+        {
+          "name": "HTTP 403",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "name": "Активные бригады",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/executors?status=active",
+      "http": 200,
+      "ms": 38,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Активные бригады",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "name": "Регистрация стажёра",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/register",
+      "http": 204,
+      "ms": 634,
+      "tests": [
+        {
+          "name": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Пустое тело",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "name": "Повтор телефона",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/register",
+      "http": 422,
+      "ms": 45,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        },
+        {
+          "name": "Повтор телефона",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "name": "Вход до активации",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/login",
+      "http": 401,
+      "ms": 47,
+      "tests": [
+        {
+          "name": "HTTP 401",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "name": "Поиск нового сотрудника",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/users?phone=%2B700{{tail}}",
+      "http": 200,
+      "ms": 39,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Поиск нового сотрудника",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "name": "Карточка сотрудника",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/users/{{newUser}}",
+      "http": 200,
+      "ms": 40,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Карточка сотрудника",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "name": "Активация",
+      "method": "PATCH",
+      "endpoint": "{{baseUrl}}/users/{{newUser}}",
+      "http": 200,
+      "ms": 44,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Активация",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "name": "Вход стажёра",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/login",
+      "http": 200,
+      "ms": 645,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 26,
+      "name": "Блокировка",
+      "method": "PATCH",
+      "endpoint": "{{baseUrl}}/users/{{newUser}}",
+      "http": 200,
+      "ms": 68,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Блокировка",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 27,
+      "name": "Отзыв токена",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/appeals",
+      "http": 401,
+      "ms": 74,
+      "tests": [
+        {
+          "name": "HTTP 401",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 28,
+      "name": "Удаление тестового профиля",
+      "method": "DELETE",
+      "endpoint": "{{baseUrl}}/users/{{newUser}}",
+      "http": 204,
+      "ms": 55,
+      "tests": [
+        {
+          "name": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Пустое тело",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 29,
+      "name": "Профиль удалён",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/users/{{newUser}}",
+      "http": 404,
+      "ms": 83,
+      "tests": [
+        {
+          "name": "HTTP 404",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 30,
+      "name": "Защита собственных прав",
+      "method": "PATCH",
+      "endpoint": "{{baseUrl}}/users/{{admId}}",
+      "http": 422,
+      "ms": 61,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 31,
+      "name": "Создание дома запрещено для диспетчера",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/houses",
+      "http": 403,
+      "ms": 43,
+      "tests": [
+        {
+          "name": "HTTP 403",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "name": "Ошибочная этажность",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/houses",
+      "http": 422,
+      "ms": 59,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 33,
+      "name": "Добавление дома",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/houses",
+      "http": 201,
+      "ms": 54,
+      "tests": [
+        {
+          "name": "HTTP 201",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 34,
+      "name": "Уникальность адреса",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/houses",
+      "http": 422,
+      "ms": 42,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 35,
+      "name": "Изменение этажности",
+      "method": "PUT",
+      "endpoint": "{{baseUrl}}/houses/{{temporary}}",
+      "http": 200,
+      "ms": 52,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Изменение этажности",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 36,
+      "name": "Удаление тестового дома",
+      "method": "DELETE",
+      "endpoint": "{{baseUrl}}/houses/{{temporary}}",
+      "http": 204,
+      "ms": 69,
+      "tests": [
+        {
+          "name": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Пустое тело",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 37,
+      "name": "Дом удалён",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/houses/{{temporary}}",
+      "http": 404,
+      "ms": 33,
+      "tests": [
+        {
+          "name": "HTTP 404",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 38,
+      "name": "Регистрация бригады",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/executors",
+      "http": 201,
+      "ms": 42,
+      "tests": [
+        {
+          "name": "HTTP 201",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 39,
+      "name": "Изменение статуса бригады",
+      "method": "PATCH",
+      "endpoint": "{{baseUrl}}/executors/{{busy}}",
+      "http": 200,
+      "ms": 76,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Изменение статуса бригады",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 40,
+      "name": "Просмотр бригады",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/executors/{{busy}}",
+      "http": 200,
+      "ms": 51,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Просмотр бригады",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 41,
+      "name": "Ошибочный телефон",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/appeals",
+      "http": 422,
+      "ms": 44,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        },
+        {
+          "name": "Ошибочный телефон",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 42,
+      "name": "Дом не существует",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/appeals",
+      "http": 422,
+      "ms": 88,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        },
+        {
+          "name": "Дом не существует",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 43,
+      "name": "Срочная заявка на 24 часа",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/appeals",
+      "http": 201,
+      "ms": 56,
+      "tests": [
+        {
+          "name": "HTTP 201",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Срочная заявка на 24 часа",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 44,
+      "name": "Чтение карточки",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
+      "http": 200,
+      "ms": 36,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Чтение карточки",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 45,
+      "name": "Нет бригады для начала работ",
+      "method": "PATCH",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
+      "http": 422,
+      "ms": 67,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        },
+        {
+          "name": "Нет бригады для начала работ",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 46,
+      "name": "Защита связанного дома",
+      "method": "DELETE",
+      "endpoint": "{{baseUrl}}/houses/{{linkedHouse}}",
+      "http": 422,
+      "ms": 83,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 47,
+      "name": "Попытка пропустить работу",
+      "method": "PATCH",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
+      "http": 422,
+      "ms": 53,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "name": "Бригада в отпуске",
+      "method": "PATCH",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/assign",
+      "http": 422,
+      "ms": 43,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 49,
+      "name": "Удаление свободной бригады",
+      "method": "DELETE",
+      "endpoint": "{{baseUrl}}/executors/{{busy}}",
+      "http": 204,
+      "ms": 49,
+      "tests": [
+        {
+          "name": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Пустое тело",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 50,
+      "name": "Аварийный срок • четыре часа",
+      "method": "PATCH",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
+      "http": 200,
+      "ms": 82,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Аварийный срок • четыре часа",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 51,
+      "name": "Плановый срок • трое суток",
+      "method": "PUT",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
+      "http": 200,
+      "ms": 91,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Плановый срок • трое суток",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 52,
+      "name": "Отсутствует файл",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/appeals/upload",
+      "http": 422,
+      "ms": 53,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        },
+        {
+          "name": "Отсутствует файл",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 53,
+      "name": "Назначение исполнителя",
+      "method": "PATCH",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/assign",
+      "http": 200,
+      "ms": 63,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Назначение исполнителя",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 54,
+      "name": "Начало работы",
+      "method": "PATCH",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
+      "http": 200,
+      "ms": 85,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Начало работы",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 55,
+      "name": "Поиск своей записи",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/appeals?search={{stamp}}&status=in_progress&executor_id={{crew}}",
+      "http": 200,
+      "ms": 37,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Поиск своей записи",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 56,
+      "name": "Некорректный календарный день",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/appeals?date_from=2026-02-30",
+      "http": 422,
+      "ms": 78,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 57,
+      "name": "Просроченная очередь",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/appeals?overdue=1",
+      "http": 200,
+      "ms": 81,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Просроченная очередь",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 58,
+      "name": "Доступ только администратору",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/admin/appeals",
+      "http": 403,
+      "ms": 77,
+      "tests": [
+        {
+          "name": "HTTP 403",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 59,
+      "name": "Отбор по автору и каналу",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/admin/appeals?source=phone&created_by={{dispId}}&search={{stamp}}",
+      "http": 200,
+      "ms": 65,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Отбор по автору и каналу",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 60,
+      "name": "Без результата закрыть нельзя",
+      "method": "PATCH",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
+      "http": 422,
+      "ms": 42,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        },
+        {
+          "name": "Без результата закрыть нельзя",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 61,
+      "name": "Завершение работ",
+      "method": "PATCH",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
+      "http": 200,
+      "ms": 79,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Завершение работ",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 62,
+      "name": "Запрет отмены выполненной заявки",
+      "method": "DELETE",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
+      "http": 422,
+      "ms": 71,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 63,
+      "name": "Хронология действий",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/history",
+      "http": 200,
+      "ms": 60,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Хронология действий",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "name": "Контрольная сводка",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/appeals/summary?search={{stamp}}",
+      "http": 200,
+      "ms": 88,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Контрольная сводка",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 65,
+      "name": "Карточка защищена после закрытия",
+      "method": "PATCH",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
+      "http": 422,
+      "ms": 39,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 66,
+      "name": "Возврат администратором",
+      "method": "PATCH",
+      "endpoint": "{{baseUrl}}/admin/appeals/{{ticket}}",
+      "http": 200,
+      "ms": 53,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Возврат администратором",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 67,
+      "name": "Сохранение результата в истории",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/history",
+      "http": 200,
+      "ms": 94,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Сохранение результата в истории",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 68,
+      "name": "Отклонение с причиной",
+      "method": "PATCH",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
+      "http": 200,
+      "ms": 45,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Отклонение с причиной",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 69,
+      "name": "Новая заявка для отмены",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/appeals",
+      "http": 201,
+      "ms": 55,
+      "tests": [
+        {
+          "name": "HTTP 201",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 70,
+      "name": "Отмена без удаления",
+      "method": "DELETE",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
+      "http": 204,
+      "ms": 51,
+      "tests": [
+        {
+          "name": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Пустое тело",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 71,
+      "name": "Повтор отмены",
+      "method": "DELETE",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
+      "http": 204,
+      "ms": 84,
+      "tests": [
+        {
+          "name": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Пустое тело",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 72,
+      "name": "История сохранена",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/history",
+      "http": 200,
+      "ms": 52,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "История сохранена",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 73,
+      "name": "Выход администратора",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/logout",
+      "http": 204,
+      "ms": 100,
+      "tests": [
+        {
+          "name": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Пустое тело",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 74,
+      "name": "Выход диспетчера",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/logout",
+      "http": 204,
+      "ms": 37,
+      "tests": [
+        {
+          "name": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Пустое тело",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 75,
+      "name": "Старый токен недействителен",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/appeals",
+      "http": 401,
+      "ms": 35,
+      "tests": [
+        {
+          "name": "HTTP 401",
+          "ok": true
+        },
+        {
+          "name": "Ошибка соответствует контракту",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}
