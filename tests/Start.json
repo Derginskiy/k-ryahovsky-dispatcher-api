@@ -1,0 +1,84 @@
+{
+  "collection": "Start",
+  "created": "2026-12-24T17:37:33.368Z",
+  "duration": 489,
+  "requests": {
+    "total": 3,
+    "pending": 0,
+    "failed": 0
+  },
+  "assertions": {
+    "total": 9,
+    "pending": 0,
+    "failed": 0
+  },
+  "failures": 0,
+  "items": [
+    {
+      "n": 1,
+      "name": "01 - Версия приложения",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/",
+      "method": "GET",
+      "http": 200,
+      "ms": 64,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Версия приложения",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "name": "02 - Выбор дома",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/houses?page=1&per_page=1",
+      "method": "GET",
+      "http": 200,
+      "ms": 41,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Выбор дома",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "name": "03 - Тип обращения",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeal-types",
+      "method": "GET",
+      "http": 200,
+      "ms": 33,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Тип обращения",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "collection": "Full",
-  "created": "2026-12-23T20:53:08.801Z",
-  "duration": 10826,
+  "created": "2026-12-24T17:37:55.583Z",
+  "duration": 10824,
   "requests": {
     "total": 74,
     "pending": 0,
@@ -16,11 +16,11 @@
   "items": [
     {
       "n": 1,
-      "name": "Версия приложения",
+      "name": "01 - Версия приложения",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/",
       "http": 200,
-      "ms": 34,
+      "ms": 52,
       "tests": [
         {
           "name": "HTTP 200",
@@ -38,11 +38,11 @@
     },
     {
       "n": 2,
-      "name": "Выбор дома",
+      "name": "02 - Выбор дома",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/houses?page=1&per_page=1",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/houses?page=1&per_page=1",
       "http": 200,
-      "ms": 38,
+      "ms": 39,
       "tests": [
         {
           "name": "HTTP 200",
@@ -60,11 +60,11 @@
     },
     {
       "n": 3,
-      "name": "Тип обращения",
+      "name": "03 - Тип обращения",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeal-types",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/appeal-types",
       "http": 200,
-      "ms": 35,
+      "ms": 40,
       "tests": [
         {
           "name": "HTTP 200",
@@ -82,11 +82,11 @@
     },
     {
       "n": 4,
-      "name": "Запрет анонимного просмотра",
+      "name": "04 - Запрет анонимного просмотра",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/appeals",
       "http": 401,
-      "ms": 30,
+      "ms": 35,
       "tests": [
         {
           "name": "HTTP 401",
@@ -100,11 +100,11 @@
     },
     {
       "n": 5,
-      "name": "Карточка жилого дома",
+      "name": "05 - Карточка жилого дома",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/houses/1",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/houses/{{house}}",
       "http": 200,
-      "ms": 34,
+      "ms": 43,
       "tests": [
         {
           "name": "HTTP 200",
@@ -122,11 +122,11 @@
     },
     {
       "n": 6,
-      "name": "Поиск по этажности",
+      "name": "06 - Поиск по этажности",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/houses?floors_from=1&floors_to=50&building_type=panel",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/houses?floors_from=1&floors_to=50&building_type=panel",
       "http": 200,
-      "ms": 34,
+      "ms": 36,
       "tests": [
         {
           "name": "HTTP 200",
@@ -144,11 +144,11 @@
     },
     {
       "n": 7,
-      "name": "Обратный диапазон",
+      "name": "07 - Обратный диапазон",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/houses?floors_from=5&floors_to=2",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/houses?floors_from=5&floors_to=2",
       "http": 422,
-      "ms": 28,
+      "ms": 30,
       "tests": [
         {
           "name": "HTTP 422",
@@ -166,11 +166,11 @@
     },
     {
       "n": 8,
-      "name": "Дробная страница",
+      "name": "08 - Дробная страница",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/houses?page=1.5",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/houses?page=1.5",
       "http": 422,
-      "ms": 29,
+      "ms": 28,
       "tests": [
         {
           "name": "HTTP 422",
@@ -184,11 +184,11 @@
     },
     {
       "n": 9,
-      "name": "Превышен размер страницы",
+      "name": "09 - Превышен размер страницы",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/houses?per_page=101",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/houses?per_page=101",
       "http": 422,
-      "ms": 31,
+      "ms": 30,
       "tests": [
         {
           "name": "HTTP 422",
@@ -202,11 +202,11 @@
     },
     {
       "n": 10,
-      "name": "Неизвестный маршрут",
+      "name": "10 - Неизвестный маршрут",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/absent",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/absent",
       "http": 404,
-      "ms": 32,
+      "ms": 31,
       "tests": [
         {
           "name": "HTTP 404",
@@ -220,11 +220,11 @@
     },
     {
       "n": 11,
-      "name": "Некорректный JSON",
+      "name": "11 - Некорректный JSON",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/login",
       "method": "POST",
-      "endpoint": "{{baseUrl}}/login",
       "http": 400,
-      "ms": 32,
+      "ms": 30,
       "tests": [
         {
           "name": "HTTP 400",
@@ -238,11 +238,11 @@
     },
     {
       "n": 12,
-      "name": "Не JSON",
+      "name": "12 - Не JSON",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/login",
       "method": "POST",
-      "endpoint": "{{baseUrl}}/login",
       "http": 415,
-      "ms": 38,
+      "ms": 30,
       "tests": [
         {
           "name": "HTTP 415",
@@ -256,11 +256,11 @@
     },
     {
       "n": 13,
-      "name": "Ошибки полей",
+      "name": "13 - Ошибки полей",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/register",
       "method": "POST",
-      "endpoint": "{{baseUrl}}/register",
       "http": 422,
-      "ms": 37,
+      "ms": 38,
       "tests": [
         {
           "name": "HTTP 422",
@@ -278,11 +278,11 @@
     },
     {
       "n": 14,
-      "name": "CORS для POST",
+      "name": "14 - CORS для POST",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals",
       "method": "OPTIONS",
-      "endpoint": "{{baseUrl}}/appeals",
       "http": 200,
-      "ms": 30,
+      "ms": 31,
       "tests": [
         {
           "name": "HTTP 200",
@@ -296,11 +296,11 @@
     },
     {
       "n": 15,
-      "name": "Вход • администратор",
+      "name": "15 - Вход - администратор",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/login",
       "method": "POST",
-      "endpoint": "{{baseUrl}}/login",
       "http": 200,
-      "ms": 328,
+      "ms": 331,
       "tests": [
         {
           "name": "HTTP 200",
@@ -318,11 +318,11 @@
     },
     {
       "n": 16,
-      "name": "Вход • диспетчер",
+      "name": "16 - Вход - диспетчер",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/login",
       "method": "POST",
-      "endpoint": "{{baseUrl}}/login",
       "http": 200,
-      "ms": 329,
+      "ms": 334,
       "tests": [
         {
           "name": "HTTP 200",
@@ -340,11 +340,11 @@
     },
     {
       "n": 17,
-      "name": "Ограничение прав",
+      "name": "17 - Ограничение прав",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/users",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/users",
       "http": 403,
-      "ms": 35,
+      "ms": 33,
       "tests": [
         {
           "name": "HTTP 403",
@@ -358,9 +358,9 @@
     },
     {
       "n": 18,
-      "name": "Активные бригады",
+      "name": "18 - Активные бригады",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/executors?status=active",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/executors?status=active",
       "http": 200,
       "ms": 35,
       "tests": [
@@ -380,11 +380,11 @@
     },
     {
       "n": 19,
-      "name": "Создание стажёра",
+      "name": "19 - Создание стажёра",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/users",
       "method": "POST",
-      "endpoint": "{{baseUrl}}/users",
       "http": 201,
-      "ms": 619,
+      "ms": 633,
       "tests": [
         {
           "name": "HTTP 201",
@@ -402,11 +402,11 @@
     },
     {
       "n": 20,
-      "name": "Повтор телефона",
+      "name": "20 - Повтор телефона",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/users",
       "method": "POST",
-      "endpoint": "{{baseUrl}}/users",
       "http": 422,
-      "ms": 106,
+      "ms": 34,
       "tests": [
         {
           "name": "HTTP 422",
@@ -424,11 +424,11 @@
     },
     {
       "n": 21,
-      "name": "Вход до активации",
+      "name": "21 - Вход до активации",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/login",
       "method": "POST",
-      "endpoint": "{{baseUrl}}/login",
       "http": 401,
-      "ms": 46,
+      "ms": 32,
       "tests": [
         {
           "name": "HTTP 401",
@@ -442,11 +442,11 @@
     },
     {
       "n": 22,
-      "name": "Поиск нового сотрудника",
+      "name": "22 - Поиск нового сотрудника",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/users?phone=%2B70033864894",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/users?phone=%2B700{{tail}}",
       "http": 200,
-      "ms": 39,
+      "ms": 38,
       "tests": [
         {
           "name": "HTTP 200",
@@ -464,11 +464,11 @@
     },
     {
       "n": 23,
-      "name": "Карточка сотрудника",
+      "name": "23 - Карточка сотрудника",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/users/18",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/users/{{newUser}}",
       "http": 200,
-      "ms": 36,
+      "ms": 33,
       "tests": [
         {
           "name": "HTTP 200",
@@ -486,11 +486,11 @@
     },
     {
       "n": 24,
-      "name": "Активация",
+      "name": "24 - Активация",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/users/18",
       "method": "PATCH",
-      "endpoint": "{{baseUrl}}/users/{{newUser}}",
       "http": 200,
-      "ms": 48,
+      "ms": 37,
       "tests": [
         {
           "name": "HTTP 200",
@@ -508,9 +508,9 @@
     },
     {
       "n": 25,
-      "name": "Вход стажёра",
+      "name": "25 - Вход стажёра",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/login",
       "method": "POST",
-      "endpoint": "{{baseUrl}}/login",
       "http": 200,
       "ms": 624,
       "tests": [
@@ -526,11 +526,11 @@
     },
     {
       "n": 26,
-      "name": "Блокировка",
+      "name": "26 - Блокировка",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/users/18",
       "method": "PATCH",
-      "endpoint": "{{baseUrl}}/users/{{newUser}}",
       "http": 200,
-      "ms": 40,
+      "ms": 35,
       "tests": [
         {
           "name": "HTTP 200",
@@ -548,11 +548,11 @@
     },
     {
       "n": 27,
-      "name": "Отзыв токена",
+      "name": "27 - Отзыв токена",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/appeals",
       "http": 401,
-      "ms": 32,
+      "ms": 34,
       "tests": [
         {
           "name": "HTTP 401",
@@ -566,11 +566,11 @@
     },
     {
       "n": 28,
-      "name": "Удаление тестового профиля",
+      "name": "28 - Удаление тестового профиля",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/users/18",
       "method": "DELETE",
-      "endpoint": "{{baseUrl}}/users/{{newUser}}",
       "http": 204,
-      "ms": 38,
+      "ms": 40,
       "tests": [
         {
           "name": "HTTP 204",
@@ -584,9 +584,9 @@
     },
     {
       "n": 29,
-      "name": "Профиль удалён",
+      "name": "29 - Профиль удалён",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/users/18",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/users/{{newUser}}",
       "http": 404,
       "ms": 34,
       "tests": [
@@ -602,11 +602,11 @@
     },
     {
       "n": 30,
-      "name": "Защита собственных прав",
+      "name": "30 - Защита собственных прав",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/users/1",
       "method": "PATCH",
-      "endpoint": "{{baseUrl}}/users/{{admId}}",
       "http": 422,
-      "ms": 32,
+      "ms": 34,
       "tests": [
         {
           "name": "HTTP 422",
@@ -620,11 +620,11 @@
     },
     {
       "n": 31,
-      "name": "Создание дома запрещено для диспетчера",
+      "name": "31 - Создание дома запрещено для диспетчера",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/houses",
       "method": "POST",
-      "endpoint": "{{baseUrl}}/houses",
       "http": 403,
-      "ms": 38,
+      "ms": 37,
       "tests": [
         {
           "name": "HTTP 403",
@@ -638,11 +638,11 @@
     },
     {
       "n": 32,
-      "name": "Ошибочная этажность",
+      "name": "32 - Ошибочная этажность",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/houses",
       "method": "POST",
-      "endpoint": "{{baseUrl}}/houses",
       "http": 422,
-      "ms": 33,
+      "ms": 37,
       "tests": [
         {
           "name": "HTTP 422",
@@ -656,11 +656,11 @@
     },
     {
       "n": 33,
-      "name": "Добавление дома",
+      "name": "33 - Добавление дома",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/houses",
       "method": "POST",
-      "endpoint": "{{baseUrl}}/houses",
       "http": 201,
-      "ms": 37,
+      "ms": 46,
       "tests": [
         {
           "name": "HTTP 201",
@@ -674,11 +674,11 @@
     },
     {
       "n": 34,
-      "name": "Уникальность адреса",
+      "name": "34 - Уникальность адреса",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/houses",
       "method": "POST",
-      "endpoint": "{{baseUrl}}/houses",
       "http": 422,
-      "ms": 37,
+      "ms": 38,
       "tests": [
         {
           "name": "HTTP 422",
@@ -692,11 +692,11 @@
     },
     {
       "n": 35,
-      "name": "Изменение этажности",
+      "name": "35 - Изменение этажности",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/houses/10",
       "method": "PUT",
-      "endpoint": "{{baseUrl}}/houses/{{temporary}}",
       "http": 200,
-      "ms": 35,
+      "ms": 40,
       "tests": [
         {
           "name": "HTTP 200",
@@ -714,11 +714,11 @@
     },
     {
       "n": 36,
-      "name": "Удаление тестового дома",
+      "name": "36 - Удаление тестового дома",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/houses/10",
       "method": "DELETE",
-      "endpoint": "{{baseUrl}}/houses/{{temporary}}",
       "http": 204,
-      "ms": 49,
+      "ms": 37,
       "tests": [
         {
           "name": "HTTP 204",
@@ -732,11 +732,11 @@
     },
     {
       "n": 37,
-      "name": "Дом удалён",
+      "name": "37 - Дом удалён",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/houses/10",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/houses/{{temporary}}",
       "http": 404,
-      "ms": 35,
+      "ms": 40,
       "tests": [
         {
           "name": "HTTP 404",
@@ -750,11 +750,11 @@
     },
     {
       "n": 38,
-      "name": "Регистрация бригады",
+      "name": "38 - Регистрация бригады",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/executors",
       "method": "POST",
-      "endpoint": "{{baseUrl}}/executors",
       "http": 201,
-      "ms": 42,
+      "ms": 38,
       "tests": [
         {
           "name": "HTTP 201",
@@ -768,11 +768,11 @@
     },
     {
       "n": 39,
-      "name": "Изменение статуса бригады",
+      "name": "39 - Изменение статуса бригады",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/executors/14",
       "method": "PATCH",
-      "endpoint": "{{baseUrl}}/executors/{{busy}}",
       "http": 200,
-      "ms": 38,
+      "ms": 42,
       "tests": [
         {
           "name": "HTTP 200",
@@ -790,11 +790,11 @@
     },
     {
       "n": 40,
-      "name": "Просмотр бригады",
+      "name": "40 - Просмотр бригады",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/executors/14",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/executors/{{busy}}",
       "http": 200,
-      "ms": 39,
+      "ms": 33,
       "tests": [
         {
           "name": "HTTP 200",
@@ -812,11 +812,11 @@
     },
     {
       "n": 41,
-      "name": "Ошибочный телефон",
+      "name": "41 - Ошибочный телефон",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals",
       "method": "POST",
-      "endpoint": "{{baseUrl}}/appeals",
       "http": 422,
-      "ms": 41,
+      "ms": 40,
       "tests": [
         {
           "name": "HTTP 422",
@@ -834,11 +834,11 @@
     },
     {
       "n": 42,
-      "name": "Дом не существует",
+      "name": "42 - Дом не существует",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals",
       "method": "POST",
-      "endpoint": "{{baseUrl}}/appeals",
       "http": 422,
-      "ms": 37,
+      "ms": 39,
       "tests": [
         {
           "name": "HTTP 422",
@@ -856,11 +856,11 @@
     },
     {
       "n": 43,
-      "name": "Срочная заявка на 24 часа",
+      "name": "43 - Срочная заявка на 24 часа",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals",
       "method": "POST",
-      "endpoint": "{{baseUrl}}/appeals",
       "http": 201,
-      "ms": 40,
+      "ms": 39,
       "tests": [
         {
           "name": "HTTP 201",
@@ -878,11 +878,11 @@
     },
     {
       "n": 44,
-      "name": "Чтение карточки",
+      "name": "44 - Чтение карточки",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/26",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
       "http": 200,
-      "ms": 34,
+      "ms": 37,
       "tests": [
         {
           "name": "HTTP 200",
@@ -900,9 +900,9 @@
     },
     {
       "n": 45,
-      "name": "Нет бригады для начала работ",
+      "name": "45 - Нет бригады для начала работ",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/26/status",
       "method": "PATCH",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
       "http": 422,
       "ms": 36,
       "tests": [
@@ -922,11 +922,11 @@
     },
     {
       "n": 46,
-      "name": "Защита связанного дома",
+      "name": "46 - Защита связанного дома",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/houses/1",
       "method": "DELETE",
-      "endpoint": "{{baseUrl}}/houses/{{linkedHouse}}",
       "http": 422,
-      "ms": 36,
+      "ms": 33,
       "tests": [
         {
           "name": "HTTP 422",
@@ -940,11 +940,11 @@
     },
     {
       "n": 47,
-      "name": "Попытка пропустить работу",
+      "name": "47 - Попытка пропустить работу",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/26/status",
       "method": "PATCH",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
       "http": 422,
-      "ms": 37,
+      "ms": 39,
       "tests": [
         {
           "name": "HTTP 422",
@@ -958,11 +958,11 @@
     },
     {
       "n": 48,
-      "name": "Бригада в отпуске",
+      "name": "48 - Бригада в отпуске",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/26/assign",
       "method": "PATCH",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/assign",
       "http": 422,
-      "ms": 37,
+      "ms": 35,
       "tests": [
         {
           "name": "HTTP 422",
@@ -976,9 +976,9 @@
     },
     {
       "n": 49,
-      "name": "Удаление свободной бригады",
+      "name": "49 - Удаление свободной бригады",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/executors/14",
       "method": "DELETE",
-      "endpoint": "{{baseUrl}}/executors/{{busy}}",
       "http": 204,
       "ms": 38,
       "tests": [
@@ -994,11 +994,11 @@
     },
     {
       "n": 50,
-      "name": "Аварийный срок • четыре часа",
+      "name": "50 - Аварийный срок - четыре часа",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/26",
       "method": "PATCH",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
       "http": 200,
-      "ms": 48,
+      "ms": 41,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1016,9 +1016,9 @@
     },
     {
       "n": 51,
-      "name": "Плановый срок • трое суток",
+      "name": "51 - Плановый срок - трое суток",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/26",
       "method": "PUT",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
       "http": 200,
       "ms": 40,
       "tests": [
@@ -1038,11 +1038,11 @@
     },
     {
       "n": 52,
-      "name": "Назначение исполнителя",
+      "name": "52 - Назначение исполнителя",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/26/assign",
       "method": "PATCH",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/assign",
       "http": 200,
-      "ms": 39,
+      "ms": 36,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1060,11 +1060,11 @@
     },
     {
       "n": 53,
-      "name": "Начало работы",
+      "name": "53 - Начало работы",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/26/status",
       "method": "PATCH",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
       "http": 200,
-      "ms": 39,
+      "ms": 38,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1082,9 +1082,9 @@
     },
     {
       "n": 54,
-      "name": "Поиск своей записи",
+      "name": "54 - Поиск своей записи",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals?search=1798133864894&status=in_progress&executor_id=1",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/appeals?search={{stamp}}&status=in_progress&executor_id={{crew}}",
       "http": 200,
       "ms": 36,
       "tests": [
@@ -1104,11 +1104,11 @@
     },
     {
       "n": 55,
-      "name": "Некорректный календарный день",
+      "name": "55 - Некорректный календарный день",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals?date_from=2026-02-30",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/appeals?date_from=2026-02-30",
       "http": 422,
-      "ms": 37,
+      "ms": 32,
       "tests": [
         {
           "name": "HTTP 422",
@@ -1122,11 +1122,11 @@
     },
     {
       "n": 56,
-      "name": "Просроченная очередь",
+      "name": "56 - Просроченная очередь",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals?overdue=1",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/appeals?overdue=1",
       "http": 200,
-      "ms": 48,
+      "ms": 34,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1144,11 +1144,11 @@
     },
     {
       "n": 57,
-      "name": "Доступ только администратору",
+      "name": "57 - Доступ только администратору",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/admin/appeals",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/admin/appeals",
       "http": 403,
-      "ms": 34,
+      "ms": 36,
       "tests": [
         {
           "name": "HTTP 403",
@@ -1162,11 +1162,11 @@
     },
     {
       "n": 58,
-      "name": "Отбор по автору и каналу",
+      "name": "58 - Отбор по автору и каналу",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/admin/appeals?source=phone&created_by=2&search=1798133864894",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/admin/appeals?source=phone&created_by={{dispId}}&search={{stamp}}",
       "http": 200,
-      "ms": 37,
+      "ms": 34,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1184,11 +1184,11 @@
     },
     {
       "n": 59,
-      "name": "Без результата закрыть нельзя",
+      "name": "59 - Без результата закрыть нельзя",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/26/status",
       "method": "PATCH",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
       "http": 422,
-      "ms": 36,
+      "ms": 34,
       "tests": [
         {
           "name": "HTTP 422",
@@ -1206,11 +1206,11 @@
     },
     {
       "n": 60,
-      "name": "Завершение работ",
+      "name": "60 - Завершение работ",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/26/status",
       "method": "PATCH",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
       "http": 200,
-      "ms": 37,
+      "ms": 40,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1228,11 +1228,11 @@
     },
     {
       "n": 61,
-      "name": "Запрет отмены выполненной заявки",
+      "name": "61 - Запрет отмены выполненной заявки",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/26",
       "method": "DELETE",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
       "http": 422,
-      "ms": 41,
+      "ms": 37,
       "tests": [
         {
           "name": "HTTP 422",
@@ -1246,9 +1246,9 @@
     },
     {
       "n": 62,
-      "name": "Хронология действий",
+      "name": "62 - Хронология действий",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/26/history",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/history",
       "http": 200,
       "ms": 35,
       "tests": [
@@ -1268,11 +1268,11 @@
     },
     {
       "n": 63,
-      "name": "Контрольная сводка",
+      "name": "63 - Контрольная сводка",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/summary?search=1798133864894",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/appeals/summary?search={{stamp}}",
       "http": 200,
-      "ms": 37,
+      "ms": 34,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1290,11 +1290,11 @@
     },
     {
       "n": 64,
-      "name": "Карточка защищена после закрытия",
+      "name": "64 - Карточка защищена после закрытия",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/26",
       "method": "PATCH",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
       "http": 422,
-      "ms": 38,
+      "ms": 33,
       "tests": [
         {
           "name": "HTTP 422",
@@ -1308,11 +1308,11 @@
     },
     {
       "n": 65,
-      "name": "Возврат администратором",
+      "name": "65 - Возврат администратором",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/admin/appeals/26",
       "method": "PATCH",
-      "endpoint": "{{baseUrl}}/admin/appeals/{{ticket}}",
       "http": 200,
-      "ms": 45,
+      "ms": 40,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1330,11 +1330,11 @@
     },
     {
       "n": 66,
-      "name": "Сохранение результата в истории",
+      "name": "66 - Сохранение результата в истории",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/26/history",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/history",
       "http": 200,
-      "ms": 47,
+      "ms": 35,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1352,11 +1352,11 @@
     },
     {
       "n": 67,
-      "name": "Отклонение с причиной",
+      "name": "67 - Отклонение с причиной",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/26/status",
       "method": "PATCH",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
       "http": 200,
-      "ms": 41,
+      "ms": 43,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1374,11 +1374,11 @@
     },
     {
       "n": 68,
-      "name": "Новая заявка для отмены",
+      "name": "68 - Новая заявка для отмены",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals",
       "method": "POST",
-      "endpoint": "{{baseUrl}}/appeals",
       "http": 201,
-      "ms": 73,
+      "ms": 38,
       "tests": [
         {
           "name": "HTTP 201",
@@ -1392,11 +1392,11 @@
     },
     {
       "n": 69,
-      "name": "Отмена без удаления",
+      "name": "69 - Отмена без удаления",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/27",
       "method": "DELETE",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
       "http": 204,
-      "ms": 41,
+      "ms": 35,
       "tests": [
         {
           "name": "HTTP 204",
@@ -1410,11 +1410,11 @@
     },
     {
       "n": 70,
-      "name": "Повтор отмены",
+      "name": "70 - Повтор отмены",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/27",
       "method": "DELETE",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
       "http": 204,
-      "ms": 37,
+      "ms": 34,
       "tests": [
         {
           "name": "HTTP 204",
@@ -1428,11 +1428,11 @@
     },
     {
       "n": 71,
-      "name": "История сохранена",
+      "name": "71 - История сохранена",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/27/history",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/history",
       "http": 200,
-      "ms": 39,
+      "ms": 34,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1450,11 +1450,11 @@
     },
     {
       "n": 72,
-      "name": "Выход администратора",
+      "name": "72 - Выход администратора",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/logout",
       "method": "POST",
-      "endpoint": "{{baseUrl}}/logout",
       "http": 204,
-      "ms": 38,
+      "ms": 39,
       "tests": [
         {
           "name": "HTTP 204",
@@ -1468,11 +1468,11 @@
     },
     {
       "n": 73,
-      "name": "Выход диспетчера",
+      "name": "73 - Выход диспетчера",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/logout",
       "method": "POST",
-      "endpoint": "{{baseUrl}}/logout",
       "http": 204,
-      "ms": 34,
+      "ms": 33,
       "tests": [
         {
           "name": "HTTP 204",
@@ -1486,11 +1486,11 @@
     },
     {
       "n": 74,
-      "name": "Старый токен недействителен",
+      "name": "74 - Старый токен недействителен",
+      "endpoint": "http://k-ryahovsky.xn--80ahdri7a.site/appeals",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/appeals",
       "http": 401,
-      "ms": 34,
+      "ms": 31,
       "tests": [
         {
           "name": "HTTP 401",
