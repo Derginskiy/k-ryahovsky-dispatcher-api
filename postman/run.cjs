@@ -6,10 +6,11 @@ const os = require('node:os');
 const newman = require('newman');
 process.chdir(__dirname);
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
-const env = read('UK.postman_environment.json');
 const host = 'k-ryahovsky.xn--80ahdri7a.site';
-const base = env.values.find(e => e.key === 'baseUrl')?.value;
-if (!['http://' + host, 'https://' + host].includes(base)) throw Error('Проверьте адрес учебного стенда');
+const local = 'UK.postman_environment.json';
+const env = fs.existsSync(local) ? read(local) : undefined;
+const names = ['admin','dispatcher','resident','executor'].flatMap(role=>[role+'Phone',role+'Password']);
+const ready = names.every(k=>env?.values?.some(v=>v.key===k && v.enabled!==false && v.value));
 const addr = process.argv[2];
 if (addr) {
     if (!Object.values(os.networkInterfaces()).flat().some(n => n.family === 'IPv4' && n.address === addr && !n.internal)) {
@@ -46,5 +47,10 @@ async function run(name) {
     });
 }
 (async () => {
+    await run('Start');
+    if (!ready) {
+        console.log('Выполнена только Start. Для остальных сценариев нужен заполненный UK.postman_environment.json.');
+        return;
+    }
     for (const name of ['Quick', 'Full', 'Roles']) await run(name);
 })().catch(err => {console.error(err.message); process.exitCode = 1;});

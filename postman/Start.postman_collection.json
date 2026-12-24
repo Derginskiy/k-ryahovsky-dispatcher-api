@@ -1,0 +1,151 @@
+{
+  "item": [
+    {
+      "id": "690a8f92-9528-4a8d-a3cd-4d37f5f3e07c",
+      "name": "01 - Версия приложения",
+      "request": {
+        "url": {
+          "raw": "http://k-ryahovsky.xn--80ahdri7a.site/",
+          "protocol": "http",
+          "host": [
+            "k-ryahovsky",
+            "xn--80ahdri7a",
+            "site"
+          ],
+          "path": [
+            ""
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "method": "GET"
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "66f07a46-f7d0-406f-9e4f-59749d38b9f2",
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body=pm.response.json(), d=body.data;",
+              "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
+              "pm.test(\"Версия приложения\",()=>{pm.expect(Boolean(d.version===\"3.0\" && d.roles.length===4)).to.eql(true)});"
+            ]
+          },
+          "id": "805839ea-940f-44a0-bfde-c39953203450"
+        }
+      ]
+    },
+    {
+      "id": "616f5916-63b0-4430-a018-65c1196b9282",
+      "name": "02 - Выбор дома",
+      "request": {
+        "url": {
+          "raw": "http://k-ryahovsky.xn--80ahdri7a.site/houses?page=1&per_page=1",
+          "protocol": "http",
+          "host": [
+            "k-ryahovsky",
+            "xn--80ahdri7a",
+            "site"
+          ],
+          "path": [
+            "houses"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "per_page",
+              "value": "1"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "method": "GET"
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "137e3e0f-51f7-4eea-9a53-ba25c349eb11",
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body=pm.response.json(), d=body.data;",
+              "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
+              "pm.test(\"Выбор дома\",()=>{pm.expect(Boolean(d.length===1 && body.pagination.total>=1)).to.eql(true)});"
+            ]
+          },
+          "id": "7dc0a760-cbeb-41c9-acb5-982bcaf2ae5f"
+        }
+      ]
+    },
+    {
+      "id": "dce38a6a-b381-4611-b084-686e2cad8bd3",
+      "name": "03 - Тип обращения",
+      "request": {
+        "url": {
+          "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeal-types",
+          "protocol": "http",
+          "host": [
+            "k-ryahovsky",
+            "xn--80ahdri7a",
+            "site"
+          ],
+          "path": [
+            "appeal-types"
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "method": "GET"
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "8430f56d-7e3f-486c-a4f6-c7da9ff0955b",
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body=pm.response.json(), d=body.data;",
+              "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
+              "pm.test(\"Тип обращения\",()=>{pm.expect(Boolean(d.length>0)).to.eql(true)});"
+            ]
+          },
+          "id": "a553d14b-251c-4d8d-ab58-0aa9e2910574"
+        }
+      ]
+    }
+  ],
+  "event": [],
+  "variable": [],
+  "info": {
+    "_postman_id": "e9c43ceb-7dc5-410c-960c-82f5af42a078",
+    "name": "UK 3.2 - Start",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Три публичных GET-запроса. Для запуска окружение и пароли не нужны. Нажмите Send в любом запросе или запустите всю коллекцию."
+  }
+}

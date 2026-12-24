@@ -1,51 +1,51 @@
 {
-  "info": {
-    "_postman_id": "a73b83ac-2b7a-4297-aaef-2972120588c9",
-    "name": "03 • Права и возврат в работу",
-    "description": "АРМ диспетчера УК. Выберите окружение UK и запустите в заданном порядке. Данные учебные. Версия 3.0. Все данные передаются в JSON.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
-  },
-  "variable": [
-    {
-      "key": "baseUrl",
-      "value": "http://k-ryahovsky.xn--80ahdri7a.site"
-    }
-  ],
   "item": [
     {
-      "name": "Доступ и справочники",
+      "id": "8b9098b5-be9d-452f-8626-0cb055570df7",
+      "name": "1 - Доступ и справочники",
       "item": [
         {
-          "name": "Версия приложения",
+          "id": "87b01437-a96f-4fa4-9bae-b29d9584e68e",
+          "name": "01 - Версия приложения",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
-              "path": []
+              "path": [
+                ""
+              ]
             },
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "prerequest",
               "script": {
+                "id": "26c196e1-ee48-45f6-b7e9-08af67993374",
                 "type": "text/javascript",
                 "exec": [
                   "const v=pm.collectionVariables; [\"adm\",\"disp\",\"worker\",\"res\",\"workerTeam\",\"otherTeam\",\"other\",\"otherId\",\"second\",\"secondId\",\"ticket\",\"newUser\",\"busy\",\"temporary\",\"trial\",\"linkedHouse\"].forEach(k=>v.unset(k));v.set(\"stamp\",String(Date.now()));v.set(\"userPhone\",\"+700\"+String(Date.now()).slice(-8));v.set(\"trialPass\",\"Kp9\"+pm.variables.replaceIn(\"{{$guid}}\"));"
                 ]
-              }
+              },
+              "id": "22cfe539-b90c-4692-995b-a51941e55587"
             },
             {
               "listen": "test",
               "script": {
+                "id": "b515995a-4068-46f0-b684-bd4a6eae1da2",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -54,18 +54,22 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "pm.test(\"Версия приложения\",()=>{pm.expect(Boolean(d.version===\"3.0\" && d.roles.length===4)).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "a5fd01e8-48a2-4d83-b5c7-930835449355"
             }
           ]
         },
         {
-          "name": "Выбор дома",
+          "id": "c2cb4ba4-226a-4cbd-a911-67a76b14ba74",
+          "name": "02 - Выбор дома",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/houses?page=1&per_page=1",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/houses?page=1&per_page=1",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "houses"
@@ -84,14 +88,18 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "660a6670-7029-4668-886e-51091a53af59",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -101,18 +109,22 @@
                   "pm.test(\"Выбор дома\",()=>{pm.expect(Boolean(d.length===1 && body.pagination.total>=1)).to.eql(true)});",
                   "if(pm.response.code===200){v.set(\"house\",d[0].id);}"
                 ]
-              }
+              },
+              "id": "6af3a350-5f10-42b4-8fed-8e6378594c36"
             }
           ]
         },
         {
-          "name": "Тип обращения",
+          "id": "fe408653-872a-4915-8ab2-16e4a3314ff0",
+          "name": "03 - Тип обращения",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/appeal-types",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeal-types",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeal-types"
@@ -121,14 +133,18 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "7bff6a31-a173-44e7-b493-c1fc2862c94b",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -138,18 +154,22 @@
                   "pm.test(\"Тип обращения\",()=>{pm.expect(Boolean(d.length>0)).to.eql(true)});",
                   "if(pm.response.code===200){v.set(\"type\",d[0].id);}"
                 ]
-              }
+              },
+              "id": "0a38f668-e16e-406c-8d54-d38d2a3ce03f"
             }
           ]
         },
         {
-          "name": "Запрет анонимного просмотра",
+          "id": "b87d9d30-eb83-451e-a2a0-640686a3757c",
+          "name": "04 - Запрет анонимного просмотра",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/appeals",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals"
@@ -158,14 +178,18 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "069c056e-2281-46a6-9e8a-6d476c92ede3",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
@@ -173,18 +197,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(401);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "e9f88c9f-7011-434c-b79e-d279e5d5c070"
             }
           ]
         },
         {
-          "name": "Вход • администратор",
+          "id": "1790937d-5e11-4e45-916d-01f93399574c",
+          "name": "05 - Вход - администратор",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/login",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/login",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "login"
@@ -193,13 +221,16 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"phone\": \"{{adminPhone}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
@@ -210,10 +241,27 @@
               }
             }
           },
+          "response": [],
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const missing = [\"adminPhone\",\"adminPassword\"].filter(k => !pm.variables.get(k));",
+                  "if (missing.length) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Выберите окружение UK 3.2 - Stand. Нет значений для \" + missing.join(\", \"));",
+                  "}"
+                ],
+                "id": "ea8fffe0-7b3d-455c-ab69-8dfc12fbf2c6"
+              },
+              "id": "5ae4910c-474f-43ba-9f11-8e4b014fc21a"
+            },
             {
               "listen": "test",
               "script": {
+                "id": "d03b3865-1f93-4235-8426-cf22d4584c3e",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -223,18 +271,22 @@
                   "pm.test(\"Вход • администратор\",()=>{pm.expect(Boolean(d.token.length===64 && d.role===\"admin\" && !!Date.parse(d.expires_at))).to.eql(true)});",
                   "if(pm.response.code===200){v.set(\"adm\",d.token);v.set(\"admId\",d.id);if(d.role===\"executor\")v.set(\"workerTeam\",d.executor_id);}"
                 ]
-              }
+              },
+              "id": "661ddcb4-855f-4f89-b06f-0fafd7180eb2"
             }
           ]
         },
         {
-          "name": "Вход • диспетчер",
+          "id": "3ac5a3a6-af5b-4f85-a47d-324cf615d532",
+          "name": "06 - Вход - диспетчер",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/login",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/login",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "login"
@@ -243,13 +295,16 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"phone\": \"{{dispatcherPhone}}\",\n  \"password\": \"{{dispatcherPassword}}\"\n}",
@@ -260,10 +315,27 @@
               }
             }
           },
+          "response": [],
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const missing = [\"dispatcherPhone\",\"dispatcherPassword\"].filter(k => !pm.variables.get(k));",
+                  "if (missing.length) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Выберите окружение UK 3.2 - Stand. Нет значений для \" + missing.join(\", \"));",
+                  "}"
+                ],
+                "id": "33d515c2-6f98-4bf9-8812-4bfa89d970a5"
+              },
+              "id": "e42f8f7c-0cf1-4b0f-bcf2-d4f2e9e89dcb"
+            },
             {
               "listen": "test",
               "script": {
+                "id": "f2470208-6d04-463a-94aa-f3e2b6488669",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -273,18 +345,22 @@
                   "pm.test(\"Вход • диспетчер\",()=>{pm.expect(Boolean(d.token.length===64 && d.role===\"dispatcher\" && !!Date.parse(d.expires_at))).to.eql(true)});",
                   "if(pm.response.code===200){v.set(\"disp\",d.token);v.set(\"dispId\",d.id);if(d.role===\"executor\")v.set(\"workerTeam\",d.executor_id);}"
                 ]
-              }
+              },
+              "id": "d92a04e8-e2cc-41f2-8f1c-d3846f931983"
             }
           ]
         },
         {
-          "name": "Вход • житель",
+          "id": "cbcb3351-fcaa-4ba4-ba27-f254e214868a",
+          "name": "07 - Вход - житель",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/login",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/login",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "login"
@@ -293,13 +369,16 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"phone\": \"{{residentPhone}}\",\n  \"password\": \"{{residentPassword}}\"\n}",
@@ -310,10 +389,27 @@
               }
             }
           },
+          "response": [],
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const missing = [\"residentPhone\",\"residentPassword\"].filter(k => !pm.variables.get(k));",
+                  "if (missing.length) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Выберите окружение UK 3.2 - Stand. Нет значений для \" + missing.join(\", \"));",
+                  "}"
+                ],
+                "id": "3d264900-2175-4408-bdbc-ae51fda1894d"
+              },
+              "id": "4bc14925-2bf4-4d1a-820c-5c2814c8fab5"
+            },
             {
               "listen": "test",
               "script": {
+                "id": "d962b101-2d5e-44f8-acf3-c08ef107349e",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -323,18 +419,22 @@
                   "pm.test(\"Вход • житель\",()=>{pm.expect(Boolean(d.token.length===64 && d.role===\"resident\" && !!Date.parse(d.expires_at))).to.eql(true)});",
                   "if(pm.response.code===200){v.set(\"res\",d.token);v.set(\"resId\",d.id);if(d.role===\"executor\")v.set(\"workerTeam\",d.executor_id);}"
                 ]
-              }
+              },
+              "id": "7bc321ba-a7bc-49a7-819a-f0a70cf63c13"
             }
           ]
         },
         {
-          "name": "Вход • исполнитель",
+          "id": "9fbe4e86-3f71-4deb-b9c1-03fca2c2df17",
+          "name": "08 - Вход - исполнитель",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/login",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/login",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "login"
@@ -343,13 +443,16 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"phone\": \"{{executorPhone}}\",\n  \"password\": \"{{executorPassword}}\"\n}",
@@ -360,10 +463,27 @@
               }
             }
           },
+          "response": [],
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const missing = [\"executorPhone\",\"executorPassword\"].filter(k => !pm.variables.get(k));",
+                  "if (missing.length) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Выберите окружение UK 3.2 - Stand. Нет значений для \" + missing.join(\", \"));",
+                  "}"
+                ],
+                "id": "418eab2a-ee61-41fa-b23c-f7fa97423e11"
+              },
+              "id": "335beb9b-cf3f-4c2f-9f97-7f013d50f4f2"
+            },
             {
               "listen": "test",
               "script": {
+                "id": "de3d27eb-c068-4a8e-a8bf-c9676df953ce",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -373,18 +493,22 @@
                   "pm.test(\"Вход • исполнитель\",()=>{pm.expect(Boolean(d.token.length===64 && d.role===\"executor\" && !!Date.parse(d.expires_at))).to.eql(true)});",
                   "if(pm.response.code===200){v.set(\"worker\",d.token);v.set(\"workerId\",d.id);if(d.role===\"executor\")v.set(\"workerTeam\",d.executor_id);}"
                 ]
-              }
+              },
+              "id": "7f59dfcd-5981-485e-ba92-ab74eae1ec20"
             }
           ]
         },
         {
-          "name": "Ограничение прав",
+          "id": "8698eeb7-ecee-4eb4-a240-a9abcea7625f",
+          "name": "09 - Ограничение прав",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/users",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/users",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "users"
@@ -393,18 +517,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{disp}}"
+                "value": "Bearer {{disp}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "f2c8f141-61b6-46b9-9391-e810e278ba11",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
@@ -412,18 +541,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(403);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "53ed747e-508b-4c69-9488-1ad38cebdfb8"
             }
           ]
         },
         {
-          "name": "Активные бригады",
+          "id": "e4728611-2760-4f51-8a83-3874f35a2e6f",
+          "name": "10 - Активные бригады",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/executors?status=active",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/executors?status=active",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "executors"
@@ -438,18 +571,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{disp}}"
+                "value": "Bearer {{disp}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "16f99ffc-25fa-4aad-9c89-876f6060fbeb",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -459,23 +597,29 @@
                   "pm.test(\"Активные бригады\",()=>{pm.expect(Boolean(d.length>0 && d.every(x=>x.status===\"active\"))).to.eql(true)});",
                   "if(pm.response.code===200){v.set(\"crew\",d[0].id);}"
                 ]
-              }
+              },
+              "id": "87b89307-f963-467b-af18-0f0c8393ec65"
             }
           ]
         }
-      ]
+      ],
+      "event": []
     },
     {
-      "name": "Самостоятельная регистрация и назначение прав",
+      "id": "63f363d0-f561-42f1-8c22-8e6a07b65056",
+      "name": "2 - Самостоятельная регистрация и назначение прав",
       "item": [
         {
-          "name": "Отказ в регистрации администратора",
+          "id": "b09a0c2d-20f3-4d9b-8143-b40a0dea1f90",
+          "name": "11 - Отказ в регистрации администратора",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/register",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/register",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "register"
@@ -484,13 +628,16 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"first_name\": \"Тест\",\n  \"last_name\": \"Проверочный\",\n  \"phone\": \"{{userPhone}}\",\n  \"password\": \"{{trialPass}}\",\n  \"role\": \"admin\"\n}",
@@ -501,10 +648,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "65d680ad-3a36-41ae-8d6c-5c64ab4023c7",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
@@ -513,18 +662,22 @@
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(422);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});",
                   "pm.test(\"Отказ в регистрации администратора\",()=>{pm.expect(Boolean(body.error.errors.role)).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "893a1794-8320-42b6-89b6-3b3be6ab41fe"
             }
           ]
         },
         {
-          "name": "Отказ в регистрации исполнителя",
+          "id": "71f893b3-1a28-491d-8bde-f095c6062f76",
+          "name": "12 - Отказ в регистрации исполнителя",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/register",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/register",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "register"
@@ -533,13 +686,16 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"first_name\": \"Тест\",\n  \"last_name\": \"Проверочный\",\n  \"phone\": \"{{userPhone}}\",\n  \"password\": \"{{trialPass}}\",\n  \"role\": \"executor\"\n}",
@@ -550,10 +706,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "7cac7d2f-e0e2-441e-a0ac-9afe7c9e4c74",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
@@ -561,18 +719,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(422);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "e2bb47d7-1341-4437-9c17-c02945dfacba"
             }
           ]
         },
         {
-          "name": "Регистрация второго жителя",
+          "id": "ed4f6252-f72d-4b11-96f8-1a9a6e309b7d",
+          "name": "13 - Регистрация второго жителя",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/register",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/register",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "register"
@@ -581,13 +743,16 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"first_name\": \"Тест\",\n  \"last_name\": \"Проверочный\",\n  \"phone\": \"{{userPhone}}\",\n  \"password\": \"{{trialPass}}\"\n}",
@@ -598,10 +763,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "9560f1f8-8317-4997-a1c2-34859ba50870",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
@@ -611,18 +778,22 @@
                   "pm.test(\"Регистрация второго жителя\",()=>{pm.expect(Boolean(d.role===\"resident\" && d.is_blocked===0 && !(\"password_hash\" in d))).to.eql(true)});",
                   "if(pm.response.code===201){v.set(\"otherId\",d.id);}"
                 ]
-              }
+              },
+              "id": "396957dd-20e4-4f29-9761-74559937a2d0"
             }
           ]
         },
         {
-          "name": "Повторная регистрация",
+          "id": "862823b5-1196-4d30-b0ec-4379957f7c7d",
+          "name": "14 - Повторная регистрация",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/register",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/register",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "register"
@@ -631,13 +802,16 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"first_name\": \"Тест\",\n  \"last_name\": \"Проверочный\",\n  \"phone\": \"{{userPhone}}\",\n  \"password\": \"{{trialPass}}\"\n}",
@@ -648,10 +822,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "2f96dd13-22fa-42be-bd64-865b6cdbed58",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
@@ -659,18 +835,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(422);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "b6b94cbd-91a8-48be-8fc8-874789f16118"
             }
           ]
         },
         {
-          "name": "Вход второго жителя",
+          "id": "b83eef27-8913-42e4-9047-57042e47c3ac",
+          "name": "15 - Вход второго жителя",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/login",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/login",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "login"
@@ -679,13 +859,16 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"phone\": \"{{userPhone}}\",\n  \"password\": \"{{trialPass}}\"\n}",
@@ -696,10 +879,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "70b88415-a1de-4dc1-8603-701b5bfb75ec",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -709,18 +894,22 @@
                   "pm.test(\"Вход второго жителя\",()=>{pm.expect(Boolean(d.role===\"resident\")).to.eql(true)});",
                   "if(pm.response.code===200){v.set(\"other\",d.token);}"
                 ]
-              }
+              },
+              "id": "0172e2c0-505a-46d3-9782-9d9d527598e6"
             }
           ]
         },
         {
-          "name": "Жителю недоступен справочник бригад",
+          "id": "1b61a8aa-244f-4165-aebf-e17e937ae7b9",
+          "name": "16 - Жителю недоступен справочник бригад",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/executors",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/executors",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "executors"
@@ -729,18 +918,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{res}}"
+                "value": "Bearer {{res}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "90ac0812-ca0c-43b0-b15b-8c60863ac968",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
@@ -748,18 +942,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(403);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "f168c4fb-3d84-4fef-a8e5-d79748b383b3"
             }
           ]
         },
         {
-          "name": "Жителю недоступно создание сотрудника",
+          "id": "2acb98d5-8af7-4822-9966-84a97cef3d75",
+          "name": "17 - Жителю недоступно создание сотрудника",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/users",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/users",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "users"
@@ -768,17 +966,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{res}}"
+                "value": "Bearer {{res}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"first_name\": \"Тест\",\n  \"last_name\": \"Проверочный\",\n  \"phone\": \"{{userPhone}}\",\n  \"password\": \"{{trialPass}}\"\n}",
@@ -789,10 +991,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "dc8a7a9d-a9ed-49ac-8ea7-9c34359158f7",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
@@ -800,18 +1004,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(403);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "b0e8616e-3590-4ec6-8454-9fa92d7a1630"
             }
           ]
         },
         {
-          "name": "Исполнитель не управляет сотрудниками",
+          "id": "8ae4110b-5069-48c5-82e7-f156f9da583b",
+          "name": "18 - Исполнитель не управляет сотрудниками",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/users",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/users",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "users"
@@ -820,18 +1028,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{worker}}"
+                "value": "Bearer {{worker}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "fde9b482-5911-458b-933d-0789639bd9cb",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
@@ -839,18 +1052,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(403);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "f3ea4e52-205e-4943-a1b0-21e1fa31f3ba"
             }
           ]
         },
         {
-          "name": "Фильтр учётных записей",
+          "id": "3b12161c-f288-4586-979a-76f294937c3c",
+          "name": "19 - Фильтр учётных записей",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/users?role=executor",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/users?role=executor",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "users"
@@ -865,18 +1082,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{adm}}"
+                "value": "Bearer {{adm}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "a2def7d9-f30c-4e40-b5c0-d6795a93887f",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -885,18 +1107,22 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "pm.test(\"Фильтр учётных записей\",()=>{pm.expect(Boolean(d.some(x=>x.id===id(\"workerId\") && x.executor_id===id(\"workerTeam\")))).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "f63a9852-32c0-4b48-a09e-e6681b1971a0"
             }
           ]
         },
         {
-          "name": "Исполнитель без бригады",
+          "id": "c2c9ca30-b411-4f6c-89fa-ff9aad0e5c0f",
+          "name": "20 - Исполнитель без бригады",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/users",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/users",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "users"
@@ -905,17 +1131,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{adm}}"
+                "value": "Bearer {{adm}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"first_name\": \"Тест\",\n  \"last_name\": \"Проверочный\",\n  \"phone\": \"{{userPhone}}\",\n  \"password\": \"{{trialPass}}\",\n  \"role\": \"executor\",\n  \"position\": \"Мастер\"\n}",
@@ -926,10 +1156,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "0b5ca69f-b069-447d-940e-bae44f0fb90a",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
@@ -938,18 +1170,22 @@
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(422);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});",
                   "pm.test(\"Исполнитель без бригады\",()=>{pm.expect(Boolean(body.error.errors.executor_id)).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "eae6cfea-453d-401b-a980-ed008eb0ffde"
             }
           ]
         },
         {
-          "name": "Другая бригада",
+          "id": "7f73459f-c838-4a07-b0a4-f28257180b01",
+          "name": "21 - Другая бригада",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/executors",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/executors",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "executors"
@@ -958,17 +1194,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{adm}}"
+                "value": "Bearer {{adm}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Проверочная {{stamp}}\",\n  \"phone\": \"+70000000021\",\n  \"specialization\": \"plumbing\",\n  \"status\": \"active\"\n}",
@@ -979,10 +1219,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "7ea8349d-b17b-4f41-ab2e-fdb35d18609f",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
@@ -991,18 +1233,22 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "if(pm.response.code===201){v.set(\"otherTeam\",d.id);}"
                 ]
-              }
+              },
+              "id": "9910ae62-5533-4345-b64f-fac6e64023ab"
             }
           ]
         },
         {
-          "name": "Другой исполнитель",
+          "id": "d2e55a07-3db1-46fb-9f81-7fa3f2e0327b",
+          "name": "22 - Другой исполнитель",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/users",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/users",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "users"
@@ -1011,17 +1257,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{adm}}"
+                "value": "Bearer {{adm}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"first_name\": \"Тест\",\n  \"last_name\": \"Проверочный\",\n  \"phone\": \"+701{{tail}}\",\n  \"password\": \"{{trialPass}}\",\n  \"role\": \"executor\",\n  \"position\": \"Мастер\",\n  \"executor_id\": {{otherTeam}}\n}",
@@ -1032,19 +1282,23 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "prerequest",
               "script": {
+                "id": "b105e5b4-3fa3-415b-ba79-244025fe0439",
                 "type": "text/javascript",
                 "exec": [
                   "pm.collectionVariables.set(\"tail\",pm.collectionVariables.get(\"userPhone\").slice(4));"
                 ]
-              }
+              },
+              "id": "31b8eeb5-5ffc-4ae4-bc87-9122621c191a"
             },
             {
               "listen": "test",
               "script": {
+                "id": "dc2456b5-a51b-4c12-9655-8f3346aba54f",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
@@ -1054,18 +1308,22 @@
                   "pm.test(\"Другой исполнитель\",()=>{pm.expect(Boolean(d.role===\"executor\" && d.executor_id===id(\"otherTeam\"))).to.eql(true)});",
                   "if(pm.response.code===201){v.set(\"secondId\",d.id);}"
                 ]
-              }
+              },
+              "id": "b6e436b6-e840-4b50-a8cd-d3283aa8a682"
             }
           ]
         },
         {
-          "name": "Вход другой бригады",
+          "id": "ccbeff8b-72c8-460c-a506-553912525ccf",
+          "name": "23 - Вход другой бригады",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/login",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/login",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "login"
@@ -1074,13 +1332,16 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"phone\": \"+701{{tail}}\",\n  \"password\": \"{{trialPass}}\"\n}",
@@ -1091,10 +1352,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "79b60225-96fb-4e0b-bc74-fdf55937fab9",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -1103,18 +1366,22 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "if(pm.response.code===200){v.set(\"second\",d.token);}"
                 ]
-              }
+              },
+              "id": "5bc823ba-66d8-4f4c-9f9a-0edf5efbdaf8"
             }
           ]
         },
         {
-          "name": "Запрет подмены заявителя",
+          "id": "9b18e72a-de3a-4253-8ea2-1cd6bd400f80",
+          "name": "24 - Запрет подмены заявителя",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/appeals",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals"
@@ -1123,17 +1390,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{res}}"
+                "value": "Bearer {{res}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"house_id\": {{house}},\n  \"type_id\": {{type}},\n  \"apartment\": \"45\",\n  \"priority\": \"urgent\",\n  \"description\": \"Протечка соединения на стояке. Учебная заявка {{stamp}}\",\n  \"applicant_name\": \"Чужое имя\"\n}",
@@ -1144,10 +1415,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "ae28122d-28ab-4d4f-a14d-f4602590309b",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
@@ -1155,18 +1428,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(422);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "c05fdae8-e8f4-4860-8dd9-2ce085410059"
             }
           ]
         },
         {
-          "name": "Запрет подмены источника",
+          "id": "6d372cf8-0590-4c8b-9ead-ab3942d604b8",
+          "name": "25 - Запрет подмены источника",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/appeals",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals"
@@ -1175,17 +1452,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{res}}"
+                "value": "Bearer {{res}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"house_id\": {{house}},\n  \"type_id\": {{type}},\n  \"apartment\": \"45\",\n  \"priority\": \"urgent\",\n  \"description\": \"Протечка соединения на стояке. Учебная заявка {{stamp}}\",\n  \"source\": \"phone\"\n}",
@@ -1196,10 +1477,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "a0edaafc-ab39-40a6-8778-93ccb380d87f",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
@@ -1207,18 +1490,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(422);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "2d99223a-84b7-4aec-9262-1767f98498e4"
             }
           ]
         },
         {
-          "name": "Исполнитель не создаёт заявки",
+          "id": "457b9ff8-d5f2-4b3d-ac21-dc251e17f23e",
+          "name": "26 - Исполнитель не создаёт заявки",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/appeals",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals"
@@ -1227,17 +1514,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{worker}}"
+                "value": "Bearer {{worker}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"house_id\": {{house}},\n  \"type_id\": {{type}},\n  \"apartment\": \"45\",\n  \"priority\": \"urgent\",\n  \"description\": \"Протечка соединения на стояке. Учебная заявка {{stamp}}\"\n}",
@@ -1248,10 +1539,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "992690ec-9c62-48f3-93e9-b9baee401ad5",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
@@ -1259,18 +1552,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(403);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "9639dbd9-acc3-41af-8e74-ee1babc87f43"
             }
           ]
         },
         {
-          "name": "Запрет подачи без входа",
+          "id": "3daf65b6-4cf8-4888-807f-1d10c4874033",
+          "name": "27 - Запрет подачи без входа",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/appeals",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals"
@@ -1279,13 +1576,16 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"house_id\": {{house}},\n  \"type_id\": {{type}},\n  \"apartment\": \"45\",\n  \"priority\": \"urgent\",\n  \"description\": \"Протечка соединения на стояке. Учебная заявка {{stamp}}\"\n}",
@@ -1296,10 +1596,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "d94b2cf3-58c9-4231-855d-c711c827cde1",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
@@ -1307,23 +1609,29 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(401);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "fa3d3bb7-339d-4290-97b3-8ff44ab36077"
             }
           ]
         }
-      ]
+      ],
+      "event": []
     },
     {
-      "name": "Подача заявки жителем и обработка диспетчером",
+      "id": "138fe0d6-da51-42a5-8dc3-5b3874698a1e",
+      "name": "3 - Подача заявки жителем и обработка диспетчером",
       "item": [
         {
-          "name": "Заявка жителя",
+          "id": "8c26501b-159c-4424-9d53-17a830eabd6e",
+          "name": "28 - Заявка жителя",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/appeals",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals"
@@ -1332,17 +1640,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{res}}"
+                "value": "Bearer {{res}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"house_id\": {{house}},\n  \"type_id\": {{type}},\n  \"apartment\": \"45\",\n  \"priority\": \"urgent\",\n  \"description\": \"Протечка соединения на стояке. Учебная заявка {{stamp}}\"\n}",
@@ -1353,31 +1665,37 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "52e65b12-8baf-4935-9e07-6a85983c947a",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
                   "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
-                  "pm.test(\"Заявка жителя\",()=>{pm.expect(Boolean(d.status===\"new\" && d.source===\"portal\" && d.created_by===id(\"resId\") && d.resident_id===id(\"resId\") && d.applicant_phone===pm.environment.get(\"residentPhone\") && !d.executor_id)).to.eql(true)});",
+                  "pm.test(\"Заявка жителя\",()=>{pm.expect(Boolean(d.status===\"new\" && d.source===\"portal\" && d.created_by===id(\"resId\") && d.resident_id===id(\"resId\") && d.applicant_phone===pm.variables.get(\"residentPhone\") && !d.executor_id)).to.eql(true)});",
                   "if(pm.response.code===201){v.set(\"ticket\",d.id);}"
                 ]
-              }
+              },
+              "id": "696b3ca6-e9cc-490c-bf55-906794fda264"
             }
           ]
         },
         {
-          "name": "Мои заявки",
+          "id": "07ef69ae-d8d5-4eb8-96b0-8718b5c173a2",
+          "name": "29 - Мои заявки",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/appeals?search={{stamp}}",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals?search={{stamp}}",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals"
@@ -1392,18 +1710,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{res}}"
+                "value": "Bearer {{res}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "80d2b488-4ac2-4f80-98eb-584ae11370e3",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -1412,18 +1735,22 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "pm.test(\"Мои заявки\",()=>{pm.expect(Boolean(d.length===1 && d[0].id===id(\"ticket\") && d.every(r=>r.resident_id===id(\"resId\")))).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "8ade8763-dfc0-4220-8bd6-25a78fd56cbd"
             }
           ]
         },
         {
-          "name": "Новые заявки у диспетчера",
+          "id": "6b7e3880-42af-4eb0-ba64-7198d4b4f4ec",
+          "name": "30 - Новые заявки у диспетчера",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/appeals?status=new&search={{stamp}}",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals?status=new&search={{stamp}}",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals"
@@ -1442,18 +1769,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{disp}}"
+                "value": "Bearer {{disp}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "49faac05-137d-4935-9a38-dfd928f7724c",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -1462,18 +1794,22 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "pm.test(\"Новые заявки у диспетчера\",()=>{pm.expect(Boolean(d.length===1 && d[0].id===id(\"ticket\"))).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "07dbf5e6-0cc1-48bb-a6dc-88c0bb6a085f"
             }
           ]
         },
         {
-          "name": "До назначения карточка скрыта",
+          "id": "15e66abf-ff89-48ea-b99d-403262aeb63a",
+          "name": "31 - До назначения карточка скрыта",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -1483,18 +1819,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{worker}}"
+                "value": "Bearer {{worker}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "bb9a9e56-2d4a-457a-bb83-5026dce2eee2",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
@@ -1502,18 +1843,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(404);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "5fdbdc68-d9a5-4b3e-b89f-f587e3c856fa"
             }
           ]
         },
         {
-          "name": "Запрет самоназначения",
+          "id": "9b3985ca-820f-413e-9225-efc39b5fa2e7",
+          "name": "32 - Запрет самоназначения",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/assign",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/assign",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -1524,17 +1869,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{worker}}"
+                "value": "Bearer {{worker}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"executor_id\": {{workerTeam}}\n}",
@@ -1545,10 +1894,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "f99f6932-2bd0-4bfe-aca5-72642cc26cbf",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
@@ -1556,18 +1907,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(403);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "e8d7f9ad-5c1c-41d9-937f-7e8bef450af8"
             }
           ]
         },
         {
-          "name": "Запрет назначения жителем",
+          "id": "abee1226-728f-4e34-8e08-f4f3f4c869aa",
+          "name": "33 - Запрет назначения жителем",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/assign",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/assign",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -1578,17 +1933,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{res}}"
+                "value": "Bearer {{res}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"executor_id\": {{workerTeam}}\n}",
@@ -1599,10 +1958,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "a4070dd5-d7e2-4b1e-a76a-429f97fdf1b2",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
@@ -1610,18 +1971,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(403);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "acfb1cd0-fba2-4fba-84bb-c59ba0168ac5"
             }
           ]
         },
         {
-          "name": "Житель не меняет статус напрямую",
+          "id": "0b795159-c702-46a6-b49c-afe4385b16df",
+          "name": "34 - Житель не меняет статус напрямую",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/status",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/status",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -1632,17 +1997,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{res}}"
+                "value": "Bearer {{res}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"done\"\n}",
@@ -1653,10 +2022,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "ce6c2740-0abb-4697-8713-676fc4684973",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
@@ -1664,18 +2035,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(403);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "0826a093-0502-4cad-b43c-c24b90d75258"
             }
           ]
         },
         {
-          "name": "Раннее подтверждение",
+          "id": "a6250050-aeed-4e8e-b3c3-be66779518ca",
+          "name": "35 - Раннее подтверждение",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/confirm",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/confirm",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -1686,17 +2061,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{res}}"
+                "value": "Bearer {{res}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{}",
@@ -1707,10 +2086,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "8c841a18-655f-4f6b-97b6-1f28e57d65b1",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
@@ -1718,18 +2099,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(422);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "4c59103d-3cc8-4cc7-837d-243326460718"
             }
           ]
         },
         {
-          "name": "Приоритет определяет диспетчер",
+          "id": "e518e710-7d77-47d3-b126-8321c8c4af24",
+          "name": "36 - Приоритет определяет диспетчер",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -1739,17 +2124,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{disp}}"
+                "value": "Bearer {{disp}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"priority\": \"emergency\"\n}",
@@ -1760,10 +2149,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "f04c10f7-b724-4582-941a-eacc7c6f2cd5",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -1772,18 +2163,22 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "pm.test(\"Приоритет определяет диспетчер\",()=>{pm.expect(Boolean(Date.parse(d.deadline_at)-Date.parse(d.created_at)===14400000)).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "747b470b-38e1-4c52-b7b5-0e08d9b30523"
             }
           ]
         },
         {
-          "name": "Сохранение авторства",
+          "id": "4872e436-2a25-4c0d-bf85-6c5c2e172e83",
+          "name": "37 - Сохранение авторства",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -1793,17 +2188,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{disp}}"
+                "value": "Bearer {{disp}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"applicant_phone\": \"+70000000002\"\n}",
@@ -1814,10 +2213,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "555bc343-3469-44b7-82d1-784eb9016ecc",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
@@ -1825,18 +2226,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(422);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "bfad1296-7bad-4864-a3a1-339301968096"
             }
           ]
         },
         {
-          "name": "Диспетчер назначает бригаду",
+          "id": "c8852f2a-bf6c-4f20-ab8e-e31f801edb60",
+          "name": "38 - Диспетчер назначает бригаду",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/assign",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/assign",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -1847,17 +2252,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{disp}}"
+                "value": "Bearer {{disp}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"executor_id\": {{workerTeam}}\n}",
@@ -1868,10 +2277,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "7199c108-3128-439d-ba14-a15e2e390467",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -1880,23 +2291,29 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "pm.test(\"Диспетчер назначает бригаду\",()=>{pm.expect(Boolean(d.executor_id===id(\"workerTeam\") && d.status===\"new\")).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "090056f7-a5da-4c91-93a9-bdf0473275a1"
             }
           ]
         }
-      ]
+      ],
+      "event": []
     },
     {
-      "name": "Изоляция чужих заявок",
+      "id": "f7722b25-0ebe-4aea-a5bf-7568922d4695",
+      "name": "4 - Изоляция чужих заявок",
       "item": [
         {
-          "name": "Другой житель • список",
+          "id": "995bc0ad-0ab6-43fb-ad44-9ff2f0cb1b50",
+          "name": "39 - Другой житель - список",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/appeals?search={{stamp}}",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals?search={{stamp}}",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals"
@@ -1911,18 +2328,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{other}}"
+                "value": "Bearer {{other}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "03e10a8a-160e-4cd3-8159-d4b9f410df80",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -1931,18 +2353,22 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "pm.test(\"Другой житель • список\",()=>{pm.expect(Boolean(d.length===0 && body.pagination.total===0)).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "7039788e-335c-4dd4-89f7-af76be44e37b"
             }
           ]
         },
         {
-          "name": "Другой житель • карточка",
+          "id": "7e983110-9df9-416c-8a03-7eba18812679",
+          "name": "40 - Другой житель - карточка",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -1952,18 +2378,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{other}}"
+                "value": "Bearer {{other}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "adc5eadd-d007-4be0-ace4-a5aa31d25ca1",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
@@ -1971,18 +2402,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(404);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "d365c376-6f92-4332-912d-9b81be114ee6"
             }
           ]
         },
         {
-          "name": "Другой житель • история",
+          "id": "e47bedb3-ecf4-44a4-a970-b3403a3f38e1",
+          "name": "41 - Другой житель - история",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/history",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/history",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -1993,18 +2428,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{other}}"
+                "value": "Bearer {{other}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "5b05a48b-9f0d-42d6-a648-46b4e77ab474",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
@@ -2012,18 +2452,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(404);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "da8a2a06-2486-4d63-8fb7-6abe1eae72c1"
             }
           ]
         },
         {
-          "name": "Другой житель • сводка",
+          "id": "ae39cdc5-b50f-4832-b8df-5e36465c1174",
+          "name": "42 - Другой житель - сводка",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/appeals/summary?search={{stamp}}",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/summary?search={{stamp}}",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -2039,18 +2483,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{other}}"
+                "value": "Bearer {{other}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "4d8cf850-2616-4cac-98a5-2fcedaf9f86c",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -2059,18 +2508,22 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "pm.test(\"Другой житель • сводка\",()=>{pm.expect(Boolean(d.total===0 && d.overdue===0)).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "b85293df-5cf0-4b98-9f8f-208127186fa5"
             }
           ]
         },
         {
-          "name": "Другая бригада • список",
+          "id": "63055cbb-91c7-45f5-bd23-869f7d75d984",
+          "name": "43 - Другая бригада - список",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/appeals?search={{stamp}}",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals?search={{stamp}}",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals"
@@ -2085,18 +2538,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{second}}"
+                "value": "Bearer {{second}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "822093db-01ad-4fea-9821-b3bbdb8b4043",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -2105,18 +2563,22 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "pm.test(\"Другая бригада • список\",()=>{pm.expect(Boolean(d.length===0 && body.pagination.total===0)).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "bde47053-61b2-4613-a41b-3b96ed9ff276"
             }
           ]
         },
         {
-          "name": "Другая бригада • карточка",
+          "id": "97c3f49c-7390-4717-a144-72ce29bdd547",
+          "name": "44 - Другая бригада - карточка",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -2126,18 +2588,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{second}}"
+                "value": "Bearer {{second}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "e055be4f-99bc-4f15-bb1f-1b2189872181",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
@@ -2145,18 +2612,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(404);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "e0a32dc6-9529-4b5b-ac00-bddad6878649"
             }
           ]
         },
         {
-          "name": "Другая бригада • история",
+          "id": "b19787a3-cb08-4767-9a31-9b1f2cfa9293",
+          "name": "45 - Другая бригада - история",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/history",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/history",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -2167,18 +2638,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{second}}"
+                "value": "Bearer {{second}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "a6938c45-a981-4075-a87b-274664b1fd0d",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
@@ -2186,18 +2662,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(404);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "c4de0fe1-a76e-4187-801f-ed07af65d68a"
             }
           ]
         },
         {
-          "name": "Другая бригада • сводка",
+          "id": "038cde6a-7174-4750-8c7a-6e93ee34e7f0",
+          "name": "46 - Другая бригада - сводка",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/appeals/summary?search={{stamp}}",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/summary?search={{stamp}}",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -2213,18 +2693,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{second}}"
+                "value": "Bearer {{second}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "408226f0-d53d-4949-8711-a58932bd54b5",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -2233,18 +2718,22 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "pm.test(\"Другая бригада • сводка\",()=>{pm.expect(Boolean(d.total===0 && d.overdue===0)).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "dcff1676-8504-4741-bb7a-224499214a56"
             }
           ]
         },
         {
-          "name": "Чужая бригада не начинает работу",
+          "id": "23dfdfba-2c6f-4b0b-8d84-865fc4ac031d",
+          "name": "47 - Чужая бригада не начинает работу",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/status",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/status",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -2255,17 +2744,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{second}}"
+                "value": "Bearer {{second}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"in_progress\"\n}",
@@ -2276,10 +2769,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "e51fabc2-7855-436b-a1b4-5fada86f1973",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
@@ -2287,18 +2782,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(404);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "71ebf9c0-a1de-4f3b-8c92-aad0bd6faae7"
             }
           ]
         },
         {
-          "name": "Запрет удаления исполнителем",
+          "id": "e75b31eb-7b12-4e51-9a66-e3b76fa044b8",
+          "name": "48 - Запрет удаления исполнителем",
           "request": {
-            "method": "DELETE",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -2308,18 +2807,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{worker}}"
+                "value": "Bearer {{worker}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "DELETE"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "287df99e-9bae-49f0-8bd4-91d29fe2448e",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
@@ -2327,18 +2831,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(403);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "e99ad6aa-6e8e-4025-887d-050f4cf815ce"
             }
           ]
         },
         {
-          "name": "Запрет смены адреса исполнителем",
+          "id": "a2c3b583-1c95-4a85-93ef-7ff0e40c1218",
+          "name": "49 - Запрет смены адреса исполнителем",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -2348,17 +2856,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{worker}}"
+                "value": "Bearer {{worker}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"apartment\": \"55\"\n}",
@@ -2369,10 +2881,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "8386bbc8-a281-4858-90fa-afefec5637d9",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
@@ -2380,23 +2894,29 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(403);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "987acc3e-7116-4206-b44e-b24e52659bb9"
             }
           ]
         }
-      ]
+      ],
+      "event": []
     },
     {
-      "name": "Выезд, отчёт и приёмка",
+      "id": "0bfb342c-60cb-41ee-8fa7-217328ac404b",
+      "name": "5 - Выезд, отчёт и приёмка",
       "item": [
         {
-          "name": "Очередь исполнителя",
+          "id": "05af3bd6-f961-4fcd-a8c7-b78cabb38bcd",
+          "name": "50 - Очередь исполнителя",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/appeals?search={{stamp}}",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals?search={{stamp}}",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals"
@@ -2411,18 +2931,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{worker}}"
+                "value": "Bearer {{worker}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "8bfa78ec-bd8d-4a3d-b506-79814d179992",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -2431,18 +2956,22 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "pm.test(\"Очередь исполнителя\",()=>{pm.expect(Boolean(d.length===1 && d[0].id===id(\"ticket\") && d[0].executor_id===id(\"workerTeam\"))).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "8401da97-05b5-412c-baa2-7dbf2498ff04"
             }
           ]
         },
         {
-          "name": "Исполнитель начинает работу",
+          "id": "021e2a11-c5da-4bab-b218-937357262987",
+          "name": "51 - Исполнитель начинает работу",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/status",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/status",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -2453,17 +2982,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{worker}}"
+                "value": "Bearer {{worker}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"in_progress\"\n}",
@@ -2474,10 +3007,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "53f20023-26ae-464c-9aa3-e26ee63fab9b",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -2486,18 +3021,22 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "pm.test(\"Исполнитель начинает работу\",()=>{pm.expect(Boolean(d.status===\"in_progress\" && !d.completed_at)).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "aa6e8d9b-e3ab-40ca-bd68-47956090b5bc"
             }
           ]
         },
         {
-          "name": "Исполнитель не закрывает заявку",
+          "id": "365b8e8a-5a36-45ed-9a45-42de2ece7152",
+          "name": "52 - Исполнитель не закрывает заявку",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/status",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/status",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -2508,17 +3047,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{worker}}"
+                "value": "Bearer {{worker}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"done\"\n}",
@@ -2529,10 +3072,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "9b838f0b-15d5-439a-b4ba-c9575fb4bcc3",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
@@ -2540,18 +3085,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(403);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "e29d29fa-fbea-4b2b-ad4f-b4b039d7b2f1"
             }
           ]
         },
         {
-          "name": "Обойти согласование нельзя",
+          "id": "f13e82ab-c14c-499c-8e67-a1afe363ff2e",
+          "name": "53 - Обойти согласование нельзя",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/status",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/status",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -2562,17 +3111,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{disp}}"
+                "value": "Bearer {{disp}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"done\",\n  \"result\": \"Готово\"\n}",
@@ -2583,10 +3136,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "a06f4513-aa8b-441b-beab-9cf8256c3687",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
@@ -2594,18 +3149,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(422);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "48715dba-d4a3-4538-8c91-434eae17ef11"
             }
           ]
         },
         {
-          "name": "Без отчёта нельзя",
+          "id": "36ee9d8e-7ad5-4cca-82b9-0ce482dc6868",
+          "name": "54 - Без отчёта нельзя",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/status",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/status",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -2616,17 +3175,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{worker}}"
+                "value": "Bearer {{worker}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"review\"\n}",
@@ -2637,10 +3200,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "438ea65e-abb5-4476-86d7-b23a94dd1c32",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
@@ -2649,18 +3214,22 @@
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(422);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});",
                   "pm.test(\"Без отчёта нельзя\",()=>{pm.expect(Boolean(body.error.errors.result)).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "1c465c15-fb3b-45c1-a625-fd75820f0247"
             }
           ]
         },
         {
-          "name": "Исполнитель сообщает результат",
+          "id": "07af0a57-82bc-4d5e-835a-066e0ecd0f02",
+          "name": "55 - Исполнитель сообщает результат",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/status",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/status",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -2671,17 +3240,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{worker}}"
+                "value": "Bearer {{worker}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"review\",\n  \"result\": \"Заменена уплотнительная прокладка. Соединение проверено.\"\n}",
@@ -2692,10 +3265,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "3423e279-248d-4379-9505-991b463258d0",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -2704,18 +3279,22 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "pm.test(\"Исполнитель сообщает результат\",()=>{pm.expect(Boolean(d.status===\"review\" && !!d.result && !d.completed_at)).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "e3b27333-ada3-4a2d-9aba-0c60a98a2bc8"
             }
           ]
         },
         {
-          "name": "Очередь на проверку",
+          "id": "763f2b1b-9364-4cad-8aa0-4956dbf158fa",
+          "name": "56 - Очередь на проверку",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/appeals?status=review&search={{stamp}}",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals?status=review&search={{stamp}}",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals"
@@ -2734,18 +3313,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{disp}}"
+                "value": "Bearer {{disp}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "0551767f-794e-4467-bb56-9d22de850643",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -2754,18 +3338,22 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "pm.test(\"Очередь на проверку\",()=>{pm.expect(Boolean(d.length===1 && d[0].id===id(\"ticket\"))).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "a6003b62-dfcc-4d00-af43-9e083ec25cff"
             }
           ]
         },
         {
-          "name": "Диспетчер запрашивает доработку",
+          "id": "e37a1118-ef3a-46d7-a54f-31da8ff45082",
+          "name": "57 - Диспетчер запрашивает доработку",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/status",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/status",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -2776,17 +3364,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{disp}}"
+                "value": "Bearer {{disp}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"in_progress\",\n  \"reason\": \"Проверьте соединение под давлением.\"\n}",
@@ -2797,10 +3389,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "9c401ff2-3542-4005-a514-f0075e5d9bf4",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -2809,18 +3403,22 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "pm.test(\"Диспетчер запрашивает доработку\",()=>{pm.expect(Boolean(d.status===\"in_progress\" && d.result===null)).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "b1518085-2cbc-4274-86b8-12a9940e72b2"
             }
           ]
         },
         {
-          "name": "Повторный отчёт",
+          "id": "b3e63190-14e6-43d8-bddb-baddd7370e25",
+          "name": "58 - Повторный отчёт",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/status",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/status",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -2831,17 +3429,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{worker}}"
+                "value": "Bearer {{worker}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"review\",\n  \"result\": \"Заменена уплотнительная прокладка. Соединение проверено.\"\n}",
@@ -2852,10 +3454,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "5b8e99b1-74ad-44e4-b43f-1f21e5388e10",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -2863,18 +3467,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));"
                 ]
-              }
+              },
+              "id": "6b576e3c-62ce-43be-9e7a-916b86fbf973"
             }
           ]
         },
         {
-          "name": "Житель ждёт проверки",
+          "id": "aeaec798-917b-466b-b6f5-1487ae45a3fd",
+          "name": "59 - Житель ждёт проверки",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/confirm",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/confirm",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -2885,17 +3493,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{res}}"
+                "value": "Bearer {{res}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{}",
@@ -2906,10 +3518,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "06e76168-c13f-4c08-8294-88eb673c0c26",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
@@ -2917,18 +3531,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(422);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "c1238039-407b-4b16-b844-9fdf8857567b"
             }
           ]
         },
         {
-          "name": "Диспетчер проверил результат",
+          "id": "49ffe0de-65ad-4101-a5a0-ccd7960050eb",
+          "name": "60 - Диспетчер проверил результат",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/status",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/status",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -2939,17 +3557,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{disp}}"
+                "value": "Bearer {{disp}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"awaiting_confirmation\"\n}",
@@ -2960,10 +3582,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "7f1917fd-3173-4f7e-8653-a03da0968a63",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -2972,18 +3596,22 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "pm.test(\"Диспетчер проверил результат\",()=>{pm.expect(Boolean(d.status===\"awaiting_confirmation\" && d.result.includes(\"прокладка\") && !d.completed_at)).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "5d46071c-ed9e-4df4-9d8d-906b84fc19b2"
             }
           ]
         },
         {
-          "name": "Подтвердить за заявителя нельзя",
+          "id": "3b2a1511-4874-4375-965c-e984e9fa8a58",
+          "name": "61 - Подтвердить за заявителя нельзя",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/confirm",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/confirm",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -2994,17 +3622,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{disp}}"
+                "value": "Bearer {{disp}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{}",
@@ -3015,10 +3647,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "133dc3a6-0200-4537-b342-6827a33c3ede",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
@@ -3026,18 +3660,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(403);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "4b471747-0be2-4084-bee8-6c6f28fd01c3"
             }
           ]
         },
         {
-          "name": "Чужой житель не подтверждает",
+          "id": "d1cab4ee-83d2-4e28-9ee9-5ea949fbf347",
+          "name": "62 - Чужой житель не подтверждает",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/confirm",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/confirm",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -3048,17 +3686,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{other}}"
+                "value": "Bearer {{other}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{}",
@@ -3069,10 +3711,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "8920d9e9-2a8a-428f-8d35-1eaad66b2f53",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
@@ -3080,18 +3724,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(404);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "30485162-72c4-4467-a140-327d1ac969de"
             }
           ]
         },
         {
-          "name": "Нужна причина возврата",
+          "id": "bc1bded8-01ee-4476-bb2f-8eb6b4b623ba",
+          "name": "63 - Нужна причина возврата",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/return",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/return",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -3102,17 +3750,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{res}}"
+                "value": "Bearer {{res}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"reason\": \"\"\n}",
@@ -3123,10 +3775,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "11fbf2d2-63b6-4c09-bf48-e416d86b7849",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
@@ -3135,18 +3789,22 @@
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(422);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});",
                   "pm.test(\"Нужна причина возврата\",()=>{pm.expect(Boolean(body.error.errors.reason)).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "d624f30e-3bef-4754-a217-02bcabe15e04"
             }
           ]
         },
         {
-          "name": "Житель возвращает в работу",
+          "id": "da55b0fd-1f90-4321-a30e-e30b10968b9d",
+          "name": "64 - Житель возвращает в работу",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/return",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/return",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -3157,17 +3815,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{res}}"
+                "value": "Bearer {{res}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"reason\": \"После проверки соединение снова намокло.\"\n}",
@@ -3178,10 +3840,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "7cd7be30-ef59-4360-b47c-638e92612546",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -3190,18 +3854,22 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "pm.test(\"Житель возвращает в работу\",()=>{pm.expect(Boolean(d.status===\"in_progress\" && d.result===null && d.executor_id===id(\"workerTeam\"))).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "8bd3c7fb-7c80-4a25-96b3-755047183e88"
             }
           ]
         },
         {
-          "name": "Мастер видит причину",
+          "id": "901eebc2-c99c-40a4-aa7b-d53d4ca639a4",
+          "name": "65 - Мастер видит причину",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/history",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/history",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -3212,18 +3880,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{worker}}"
+                "value": "Bearer {{worker}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "8baacd08-3581-42dd-90b3-cb222838e693",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -3232,18 +3905,22 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "pm.test(\"Мастер видит причину\",()=>{pm.expect(Boolean(d.some(x=>x.actor_role===\"resident\" && x.action===\"return\" && x.reason.includes(\"намокло\")))).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "29657b1d-a397-4e99-aaa0-803fc67c864f"
             }
           ]
         },
         {
-          "name": "Окончательный отчёт",
+          "id": "5dabde13-dc04-4708-bc6b-1f77a4895244",
+          "name": "66 - Окончательный отчёт",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/status",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/status",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -3254,17 +3931,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{worker}}"
+                "value": "Bearer {{worker}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"review\",\n  \"result\": \"Подтянута гайка. Повторная проверка пройдена.\"\n}",
@@ -3275,10 +3956,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "65377f90-70c6-4b4f-9332-cfaf56b5b639",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -3286,18 +3969,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));"
                 ]
-              }
+              },
+              "id": "a35d0909-5440-4dfc-8318-902ca127db2b"
             }
           ]
         },
         {
-          "name": "Повторная проверка диспетчером",
+          "id": "364a85f6-02a0-4057-9d18-6fa46bf3a126",
+          "name": "67 - Повторная проверка диспетчером",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/status",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/status",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -3308,17 +3995,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{disp}}"
+                "value": "Bearer {{disp}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"awaiting_confirmation\"\n}",
@@ -3329,10 +4020,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "67c90fbf-0d09-4f30-a489-4ff6ee86e3f8",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -3340,18 +4033,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));"
                 ]
-              }
+              },
+              "id": "62c784cc-7fbe-4136-b2e6-81e03fa23054"
             }
           ]
         },
         {
-          "name": "Житель видит результат",
+          "id": "741859b9-c25c-4a8a-a981-ef5fb7d80ae8",
+          "name": "68 - Житель видит результат",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -3361,18 +4058,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{res}}"
+                "value": "Bearer {{res}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "29d3775d-a87c-4e91-9c4d-b28575bf35a1",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -3382,18 +4084,22 @@
                   "pm.test(\"Житель видит результат\",()=>{pm.expect(Boolean(!!d.result && d.status===\"awaiting_confirmation\")).to.eql(true)});",
                   "if(pm.response.code===200){v.set(\"endResult\",d.result);}"
                 ]
-              }
+              },
+              "id": "bf898d5c-cc28-4795-846a-9bb63906e8dd"
             }
           ]
         },
         {
-          "name": "Житель подтверждает выполнение",
+          "id": "b1b3377f-f8be-4f0b-8290-906a8a47267f",
+          "name": "69 - Житель подтверждает выполнение",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/confirm",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/confirm",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -3404,17 +4110,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{res}}"
+                "value": "Bearer {{res}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{}",
@@ -3425,10 +4135,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "7a40490b-e318-4311-959d-5a38465efbb6",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -3437,18 +4149,22 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "pm.test(\"Житель подтверждает выполнение\",()=>{pm.expect(Boolean(d.status===\"done\" && d.result===v.get(\"endResult\") && !!d.completed_at && !d.overdue)).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "19907d4a-b07a-4538-ab34-85634a3a7d2c"
             }
           ]
         },
         {
-          "name": "Хронология по ролям",
+          "id": "2816c5af-a66e-44c8-9381-9d02fc061f20",
+          "name": "70 - Хронология по ролям",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/history",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/history",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -3459,18 +4175,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{res}}"
+                "value": "Bearer {{res}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "fda4d441-9cac-4cfb-bd71-d893e59b7c49",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -3479,18 +4200,22 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "pm.test(\"Хронология по ролям\",()=>{pm.expect(Boolean(d[0].actor_role===\"resident\" && d[1].actor_role===\"dispatcher\" && d.some(x=>x.actor_role===\"executor\" && x.status===\"review\") && d[d.length-1].action===\"confirm\")).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "42772de8-a0a1-4a3d-a12e-c090e95f05d4"
             }
           ]
         },
         {
-          "name": "Итог по заявке",
+          "id": "5912be6f-5ed4-47f4-8cf6-12f743fc8b20",
+          "name": "71 - Итог по заявке",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/appeals/summary?search={{stamp}}",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/summary?search={{stamp}}",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -3506,18 +4231,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{disp}}"
+                "value": "Bearer {{disp}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "2c441a92-9592-4f8a-995d-7c01861352b4",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
@@ -3526,18 +4256,22 @@
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "pm.test(\"Итог по заявке\",()=>{pm.expect(Boolean(d.total===1 && d.by_status.done===1 && d.overdue===0)).to.eql(true)});"
                 ]
-              }
+              },
+              "id": "91ad0559-90f0-48de-b140-805e39a489aa"
             }
           ]
         },
         {
-          "name": "Повтор подтверждения",
+          "id": "535c3004-8159-4517-8c46-8c1b9d7d4f60",
+          "name": "72 - Повтор подтверждения",
           "request": {
-            "method": "PATCH",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/confirm",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals/{{ticket}}/confirm",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals",
@@ -3548,17 +4282,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{res}}"
+                "value": "Bearer {{res}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "PATCH",
             "body": {
               "mode": "raw",
               "raw": "{}",
@@ -3569,10 +4307,12 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "2b1d1c00-e6fb-43ad-91ed-3877fdf2109b",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
@@ -3580,18 +4320,22 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(422);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
                 ]
-              }
+              },
+              "id": "9aa25c10-60c2-42b0-82ef-8e18845ae1a9"
             }
           ]
         },
         {
-          "name": "Удаление второго жителя",
+          "id": "fe46cda3-44fe-4168-9be3-93dcdd47790f",
+          "name": "73 - Удаление второго жителя",
           "request": {
-            "method": "DELETE",
             "url": {
-              "raw": "{{baseUrl}}/users/{{otherId}}",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/users/{{otherId}}",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "users",
@@ -3601,36 +4345,45 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{adm}}"
+                "value": "Bearer {{adm}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "DELETE"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "e9e14007-31a5-40c3-a615-88cf5aef532a",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
                   "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
                   "pm.test(\"Пустое тело\",()=>pm.expect(pm.response.text()).to.eql(\"\"));"
                 ]
-              }
+              },
+              "id": "26e9fa98-d456-4348-8687-362d1147bf1e"
             }
           ]
         },
         {
-          "name": "Удаление второго исполнителя",
+          "id": "ec55483f-e299-4503-bb7f-ff9e5ffa779c",
+          "name": "74 - Удаление второго исполнителя",
           "request": {
-            "method": "DELETE",
             "url": {
-              "raw": "{{baseUrl}}/users/{{secondId}}",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/users/{{secondId}}",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "users",
@@ -3640,36 +4393,45 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{adm}}"
+                "value": "Bearer {{adm}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "DELETE"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "3606715b-134a-4be4-b139-cc54d70aa7ff",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
                   "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
                   "pm.test(\"Пустое тело\",()=>pm.expect(pm.response.text()).to.eql(\"\"));"
                 ]
-              }
+              },
+              "id": "d705ce1b-aa89-4c74-ab5d-5825dbdb3b92"
             }
           ]
         },
         {
-          "name": "Удаление проверочной бригады",
+          "id": "3f630b99-644d-4bd7-8a4d-e0f9c849768b",
+          "name": "75 - Удаление проверочной бригады",
           "request": {
-            "method": "DELETE",
             "url": {
-              "raw": "{{baseUrl}}/executors/{{otherTeam}}",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/executors/{{otherTeam}}",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "executors",
@@ -3679,41 +4441,52 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{adm}}"
+                "value": "Bearer {{adm}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "DELETE"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "a7c43355-80d0-4048-b690-74cf8aa4c559",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
                   "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
                   "pm.test(\"Пустое тело\",()=>pm.expect(pm.response.text()).to.eql(\"\"));"
                 ]
-              }
+              },
+              "id": "d5b787cf-8000-437c-b2c8-f57769910556"
             }
           ]
         }
-      ]
+      ],
+      "event": []
     },
     {
-      "name": "Завершение сеанса",
+      "id": "77898c6c-d8ad-4ebc-820e-879abc058cf5",
+      "name": "6 - Завершение сеанса",
       "item": [
         {
-          "name": "Выход жителя",
+          "id": "67298416-e4a3-416c-a5c8-5662ef9767cd",
+          "name": "76 - Выход жителя",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/logout",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/logout",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "logout"
@@ -3722,17 +4495,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{res}}"
+                "value": "Bearer {{res}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{}",
@@ -3743,28 +4520,34 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "fc6b9c49-779e-44c1-9b32-c6d0e1d97039",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
                   "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
                   "pm.test(\"Пустое тело\",()=>pm.expect(pm.response.text()).to.eql(\"\"));"
                 ]
-              }
+              },
+              "id": "717d4ff1-6e76-4838-96a7-eae0022df1f0"
             }
           ]
         },
         {
-          "name": "Выход исполнителя",
+          "id": "1de68b49-4d83-4bab-84e2-7ed23be58e84",
+          "name": "77 - Выход исполнителя",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/logout",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/logout",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "logout"
@@ -3773,17 +4556,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{worker}}"
+                "value": "Bearer {{worker}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{}",
@@ -3794,28 +4581,34 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "f937fa78-9cb1-4649-92ca-c1e34b4188d2",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
                   "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
                   "pm.test(\"Пустое тело\",()=>pm.expect(pm.response.text()).to.eql(\"\"));"
                 ]
-              }
+              },
+              "id": "24c7a77a-d65b-48e2-8cf8-4f91e017732c"
             }
           ]
         },
         {
-          "name": "Выход администратора",
+          "id": "52a14e17-afe1-465d-ba97-190716c64f2c",
+          "name": "78 - Выход администратора",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/logout",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/logout",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "logout"
@@ -3824,17 +4617,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{adm}}"
+                "value": "Bearer {{adm}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{}",
@@ -3845,28 +4642,34 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "0192ed34-92f1-413e-811d-7f4bbcd57773",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
                   "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
                   "pm.test(\"Пустое тело\",()=>pm.expect(pm.response.text()).to.eql(\"\"));"
                 ]
-              }
+              },
+              "id": "8bb7712c-1a65-40e2-847e-f4b27c5f814c"
             }
           ]
         },
         {
-          "name": "Выход диспетчера",
+          "id": "cfd342c8-850a-499e-9a35-13328274d4b0",
+          "name": "79 - Выход диспетчера",
           "request": {
-            "method": "POST",
             "url": {
-              "raw": "{{baseUrl}}/logout",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/logout",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "logout"
@@ -3875,17 +4678,21 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{disp}}"
+                "value": "Bearer {{disp}}",
+                "type": "text"
               },
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
+            "method": "POST",
             "body": {
               "mode": "raw",
               "raw": "{}",
@@ -3896,28 +4703,34 @@
               }
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "b3ef6318-e3c9-4ce9-b125-5320920b2286",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
                   "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
                   "pm.test(\"Пустое тело\",()=>pm.expect(pm.response.text()).to.eql(\"\"));"
                 ]
-              }
+              },
+              "id": "e674bf37-2bec-467a-b4db-9e574201ea97"
             }
           ]
         },
         {
-          "name": "Старый токен недействителен",
+          "id": "5bd09631-19b3-40b4-ba77-80f9d05869c8",
+          "name": "80 - Старый токен недействителен",
           "request": {
-            "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/appeals",
+              "raw": "http://k-ryahovsky.xn--80ahdri7a.site/appeals",
+              "protocol": "http",
               "host": [
-                "{{baseUrl}}"
+                "k-ryahovsky",
+                "xn--80ahdri7a",
+                "site"
               ],
               "path": [
                 "appeals"
@@ -3926,18 +4739,23 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{disp}}"
+                "value": "Bearer {{disp}}",
+                "type": "text"
               }
-            ]
+            ],
+            "method": "GET"
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "96fbef54-455b-47b5-bea6-4425ed2790f5",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
@@ -3946,11 +4764,137 @@
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(401);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});",
                   "if(pm.response.code===401){[\"disp\",\"adm\",\"trial\",\"trialPass\",\"worker\",\"res\",\"other\",\"second\"].forEach(k=>v.unset(k));}"
                 ]
-              }
+              },
+              "id": "f40a5fe3-057c-4c6e-82ca-80476eb47c07"
             }
           ]
         }
-      ]
+      ],
+      "event": []
     }
-  ]
+  ],
+  "event": [],
+  "variable": [
+    {
+      "key": "stamp",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userPhone",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "trialPass",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "house",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "type",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adm",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "admId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "workerTeam",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "disp",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "dispId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "res",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "resId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "worker",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "workerId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "crew",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "otherId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "other",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "otherTeam",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tail",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "secondId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "second",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ticket",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "endResult",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "info": {
+    "_postman_id": "6507a702-fda9-4127-9aa7-f2fd479e0bfd",
+    "name": "UK 3.2 - Roles",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "АРМ диспетчера УК. Запускать по порядку с 01. Для входа выберите окружение UK 3.2 - Stand. В адресах указан домен сервера. Для отдельных отрицательных тестов код 4xx ожидаем."
+  }
 }
