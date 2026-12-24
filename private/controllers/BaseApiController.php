@@ -111,11 +111,22 @@ abstract class BaseApiController extends Controller
 
         $user = User::find()->where(['auth_key'=>hash('sha256',$matches[1])])
             ->andWhere(['>', 'token_until',date('Y-m-d H:i:s')])->one();
-        if (!$user || (int) $user->is_blocked === 1) {
+        if (!$user || (int) $user->is_blocked === 1 ||
+            !in_array($user->role, User::ROLES, true) ||
+            ($user->role === 'executor' && !$user->executor_id)) {
             throw new UnauthorizedHttpException('Unauthorized');
         }
 
         $this->_authUser = $user;
+        return $user;
+    }
+
+    protected function allow(string ...$roles)
+    {
+        $user = $this->currentUser();
+        if (!in_array($user->role, $roles, true)) {
+            throw new ForbiddenHttpException('Forbidden');
+        }
         return $user;
     }
 

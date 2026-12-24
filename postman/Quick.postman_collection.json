@@ -1,8 +1,8 @@
 {
   "info": {
-    "_postman_id": "b7338726-4646-4dba-ac35-52ab6dd21af3",
-    "name": "01 • Быстрая проверка смены",
-    "description": "АРМ диспетчера УК. Выберите окружение UK и запустите в заданном порядке. Данные учебные. Внешние файлы не нужны.",
+    "_postman_id": "50bd5cdd-2c0b-4052-a985-c1784e302238",
+    "name": "01 • Житель, диспетчер и исполнитель",
+    "description": "АРМ диспетчера УК. Выберите окружение UK и запустите в заданном порядке. Данные учебные. Версия 3.0. Все данные передаются в JSON.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -39,7 +39,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const v=pm.collectionVariables; [\"adm\",\"disp\",\"ticket\",\"newUser\",\"busy\",\"temporary\",\"trial\",\"linkedHouse\"].forEach(k=>v.unset(k));v.set(\"stamp\",String(Date.now()));v.set(\"userPhone\",\"+700\"+String(Date.now()).slice(-8));v.set(\"trialPass\",\"Kp9\"+pm.variables.replaceIn(\"{{$guid}}\"));"
+                  "const v=pm.collectionVariables; [\"adm\",\"disp\",\"worker\",\"res\",\"workerTeam\",\"otherTeam\",\"other\",\"otherId\",\"second\",\"secondId\",\"ticket\",\"newUser\",\"busy\",\"temporary\",\"trial\",\"linkedHouse\"].forEach(k=>v.unset(k));v.set(\"stamp\",String(Date.now()));v.set(\"userPhone\",\"+700\"+String(Date.now()).slice(-8));v.set(\"trialPass\",\"Kp9\"+pm.variables.replaceIn(\"{{$guid}}\"));"
                 ]
               }
             },
@@ -52,7 +52,7 @@
                   "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
-                  "pm.test(\"Версия приложения\",()=>{pm.expect(Boolean(d.version===\"2.0\")).to.eql(true)});"
+                  "pm.test(\"Версия приложения\",()=>{pm.expect(Boolean(d.version===\"3.0\" && d.roles.length===4)).to.eql(true)});"
                 ]
               }
             }
@@ -221,7 +221,107 @@
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
                   "pm.test(\"Вход • диспетчер\",()=>{pm.expect(Boolean(d.token.length===64 && d.role===\"dispatcher\" && !!Date.parse(d.expires_at))).to.eql(true)});",
-                  "if(pm.response.code===200){v.set(\"disp\",d.token);v.set(\"dispId\",d.id);}"
+                  "if(pm.response.code===200){v.set(\"disp\",d.token);v.set(\"dispId\",d.id);if(d.role===\"executor\")v.set(\"workerTeam\",d.executor_id);}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Вход • житель",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"{{residentPhone}}\",\n  \"password\": \"{{residentPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "const body=pm.response.json(), d=body.data;",
+                  "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
+                  "pm.test(\"Вход • житель\",()=>{pm.expect(Boolean(d.token.length===64 && d.role===\"resident\" && !!Date.parse(d.expires_at))).to.eql(true)});",
+                  "if(pm.response.code===200){v.set(\"res\",d.token);v.set(\"resId\",d.id);if(d.role===\"executor\")v.set(\"workerTeam\",d.executor_id);}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Вход • исполнитель",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"{{executorPhone}}\",\n  \"password\": \"{{executorPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "const body=pm.response.json(), d=body.data;",
+                  "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
+                  "pm.test(\"Вход • исполнитель\",()=>{pm.expect(Boolean(d.token.length===64 && d.role===\"executor\" && !!Date.parse(d.expires_at))).to.eql(true)});",
+                  "if(pm.response.code===200){v.set(\"worker\",d.token);v.set(\"workerId\",d.id);if(d.role===\"executor\")v.set(\"workerTeam\",d.executor_id);}"
                 ]
               }
             }
@@ -316,10 +416,10 @@
       ]
     },
     {
-      "name": "Регистрация и обработка обращения",
+      "name": "Подача заявки жителем и обработка диспетчером",
       "item": [
         {
-          "name": "Срочная заявка на 24 часа",
+          "name": "Заявка жителя",
           "request": {
             "method": "POST",
             "url": {
@@ -338,7 +438,7 @@
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{disp}}"
+                "value": "Bearer {{res}}"
               },
               {
                 "key": "Content-Type",
@@ -347,7 +447,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"house_id\": {{house}},\n  \"type_id\": {{type}},\n  \"apartment\": \"12\",\n  \"priority\": \"urgent\",\n  \"source\": \"phone\",\n  \"applicant_name\": \"Учебный заявитель\",\n  \"applicant_phone\": \"+70000000001\",\n  \"description\": \"Протечка на лестничной площадке. Учебная заявка {{stamp}}\"\n}",
+              "raw": "{\n  \"house_id\": {{house}},\n  \"type_id\": {{type}},\n  \"apartment\": \"45\",\n  \"priority\": \"urgent\",\n  \"description\": \"Протечка соединения на стояке. Учебная заявка {{stamp}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -365,7 +465,7 @@
                   "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
-                  "pm.test(\"Срочная заявка на 24 часа\",()=>{pm.expect(Boolean(d.status===\"new\" && !d.overdue && Date.parse(d.deadline_at)-Date.parse(d.created_at)===86400000)).to.eql(true)});",
+                  "pm.test(\"Заявка жителя\",()=>{pm.expect(Boolean(d.status===\"new\" && d.source===\"portal\" && d.created_by===id(\"resId\") && d.resident_id===id(\"resId\") && d.applicant_phone===pm.environment.get(\"residentPhone\") && !d.executor_id)).to.eql(true)});",
                   "if(pm.response.code===201){v.set(\"ticket\",d.id);}"
                 ]
               }
@@ -373,17 +473,72 @@
           ]
         },
         {
-          "name": "Чтение карточки",
+          "name": "Мои заявки",
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}",
+              "raw": "{{baseUrl}}/appeals?search={{stamp}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "appeals",
-                "{{ticket}}"
+                "appeals"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "{{stamp}}"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{res}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "const body=pm.response.json(), d=body.data;",
+                  "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
+                  "pm.test(\"Мои заявки\",()=>{pm.expect(Boolean(d.length===1 && d[0].id===id(\"ticket\") && d.every(r=>r.resident_id===id(\"resId\")))).to.eql(true)});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Новые заявки у диспетчера",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/appeals?status=new&search={{stamp}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appeals"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "new"
+                },
+                {
+                  "key": "search",
+                  "value": "{{stamp}}"
+                }
               ]
             },
             "header": [
@@ -407,70 +562,14 @@
                   "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
-                  "pm.test(\"Чтение карточки\",()=>{pm.expect(Boolean(d.id===id(\"ticket\"))).to.eql(true)});",
-                  "if(pm.response.code===200){if(d.id===id(\"ticket\") && d.description.includes(v.get(\"stamp\")))v.set(\"linkedHouse\",d.house_id);}"
+                  "pm.test(\"Новые заявки у диспетчера\",()=>{pm.expect(Boolean(d.length===1 && d[0].id===id(\"ticket\"))).to.eql(true)});"
                 ]
               }
             }
           ]
         },
         {
-          "name": "Нет бригады для начала работ",
-          "request": {
-            "method": "PATCH",
-            "url": {
-              "raw": "{{baseUrl}}/appeals/{{ticket}}/status",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "appeals",
-                "{{ticket}}",
-                "status"
-              ]
-            },
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{disp}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"in_progress\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
-                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
-                  "const body=pm.response.json(), d=body.data;",
-                  "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(422);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});",
-                  "pm.test(\"Нет бригады для начала работ\",()=>{pm.expect(Boolean(body.error.errors.executor_id)).to.eql(true)});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Назначение исполнителя",
+          "name": "Диспетчер назначает бригаду",
           "request": {
             "method": "PATCH",
             "url": {
@@ -500,7 +599,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"executor_id\": {{crew}}\n}",
+              "raw": "{\n  \"executor_id\": {{workerTeam}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -518,14 +617,65 @@
                   "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
-                  "pm.test(\"Назначение исполнителя\",()=>{pm.expect(Boolean(d.executor_id===id(\"crew\"))).to.eql(true)});"
+                  "pm.test(\"Диспетчер назначает бригаду\",()=>{pm.expect(Boolean(d.executor_id===id(\"workerTeam\") && d.status===\"new\")).to.eql(true)});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Выезд, отчёт и приёмка",
+      "item": [
+        {
+          "name": "Очередь исполнителя",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/appeals?search={{stamp}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appeals"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "{{stamp}}"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{worker}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "const body=pm.response.json(), d=body.data;",
+                  "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
+                  "pm.test(\"Очередь исполнителя\",()=>{pm.expect(Boolean(d.length===1 && d[0].id===id(\"ticket\") && d[0].executor_id===id(\"workerTeam\"))).to.eql(true)});"
                 ]
               }
             }
           ]
         },
         {
-          "name": "Начало работы",
+          "name": "Исполнитель начинает работу",
           "request": {
             "method": "PATCH",
             "url": {
@@ -546,7 +696,7 @@
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{disp}}"
+                "value": "Bearer {{worker}}"
               },
               {
                 "key": "Content-Type",
@@ -573,18 +723,73 @@
                   "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
-                  "pm.test(\"Начало работы\",()=>{pm.expect(Boolean(d.status===\"in_progress\")).to.eql(true)});"
+                  "pm.test(\"Исполнитель начинает работу\",()=>{pm.expect(Boolean(d.status===\"in_progress\" && !d.completed_at)).to.eql(true)});"
                 ]
               }
             }
           ]
         },
         {
-          "name": "Поиск своей записи",
+          "name": "Исполнитель сообщает результат",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/appeals/{{ticket}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appeals",
+                "{{ticket}}",
+                "status"
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{worker}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"review\",\n  \"result\": \"Заменена уплотнительная прокладка. Соединение проверено.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "const body=pm.response.json(), d=body.data;",
+                  "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
+                  "pm.test(\"Исполнитель сообщает результат\",()=>{pm.expect(Boolean(d.status===\"review\" && !!d.result && !d.completed_at)).to.eql(true)});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Очередь на проверку",
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/appeals?search={{stamp}}&status=in_progress&executor_id={{crew}}",
+              "raw": "{{baseUrl}}/appeals?status=review&search={{stamp}}",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -593,16 +798,12 @@
               ],
               "query": [
                 {
+                  "key": "status",
+                  "value": "review"
+                },
+                {
                   "key": "search",
                   "value": "{{stamp}}"
-                },
-                {
-                  "key": "status",
-                  "value": "in_progress"
-                },
-                {
-                  "key": "executor_id",
-                  "value": "{{crew}}"
                 }
               ]
             },
@@ -627,14 +828,14 @@
                   "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
-                  "pm.test(\"Поиск своей записи\",()=>{pm.expect(Boolean(d.some(x=>x.id===id(\"ticket\")))).to.eql(true)});"
+                  "pm.test(\"Очередь на проверку\",()=>{pm.expect(Boolean(d.length===1 && d[0].id===id(\"ticket\"))).to.eql(true)});"
                 ]
               }
             }
           ]
         },
         {
-          "name": "Завершение работ",
+          "name": "Диспетчер проверил результат",
           "request": {
             "method": "PATCH",
             "url": {
@@ -664,7 +865,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"status\": \"done\",\n  \"result\": \"Заменена прокладка. Протечки нет.\"\n}",
+              "raw": "{\n  \"status\": \"awaiting_confirmation\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -682,16 +883,16 @@
                   "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
-                  "pm.test(\"Завершение работ\",()=>{pm.expect(Boolean(d.status===\"done\" && !!d.completed_at && !!d.result && !d.overdue)).to.eql(true)});"
+                  "pm.test(\"Диспетчер проверил результат\",()=>{pm.expect(Boolean(d.status===\"awaiting_confirmation\" && d.result.includes(\"прокладка\") && !d.completed_at)).to.eql(true)});"
                 ]
               }
             }
           ]
         },
         {
-          "name": "Запрет отмены выполненной заявки",
+          "name": "Житель видит результат",
           "request": {
-            "method": "DELETE",
+            "method": "GET",
             "url": {
               "raw": "{{baseUrl}}/appeals/{{ticket}}",
               "host": [
@@ -709,7 +910,7 @@
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{disp}}"
+                "value": "Bearer {{res}}"
               }
             ]
           },
@@ -719,17 +920,74 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
                   "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
                   "const body=pm.response.json(), d=body.data;",
-                  "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(422);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});"
+                  "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
+                  "pm.test(\"Житель видит результат\",()=>{pm.expect(Boolean(!!d.result && d.status===\"awaiting_confirmation\")).to.eql(true)});",
+                  "if(pm.response.code===200){v.set(\"endResult\",d.result);}"
                 ]
               }
             }
           ]
         },
         {
-          "name": "Хронология действий",
+          "name": "Житель подтверждает выполнение",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/appeals/{{ticket}}/confirm",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appeals",
+                "{{ticket}}",
+                "confirm"
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{res}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "const body=pm.response.json(), d=body.data;",
+                  "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
+                  "pm.test(\"Житель подтверждает выполнение\",()=>{pm.expect(Boolean(d.status===\"done\" && d.result===v.get(\"endResult\") && !!d.completed_at && !d.overdue)).to.eql(true)});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Хронология по ролям",
           "request": {
             "method": "GET",
             "url": {
@@ -750,7 +1008,7 @@
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{disp}}"
+                "value": "Bearer {{res}}"
               }
             ]
           },
@@ -764,14 +1022,14 @@
                   "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
-                  "pm.test(\"Хронология действий\",()=>{pm.expect(Boolean(d.length>=4 && d[0].action===\"create\" && d[d.length-1].status===\"done\")).to.eql(true)});"
+                  "pm.test(\"Хронология по ролям\",()=>{pm.expect(Boolean(d[0].actor_role===\"resident\" && d[1].actor_role===\"dispatcher\" && d.some(x=>x.actor_role===\"executor\" && x.status===\"review\") && d[d.length-1].action===\"confirm\")).to.eql(true)});"
                 ]
               }
             }
           ]
         },
         {
-          "name": "Контрольная сводка",
+          "name": "Итог по заявке",
           "request": {
             "method": "GET",
             "url": {
@@ -811,7 +1069,7 @@
                   "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Получены данные\",()=>pm.expect(body).to.have.property(\"data\"));",
-                  "pm.test(\"Контрольная сводка\",()=>{pm.expect(Boolean(d.total===1 && d.by_status.done===1 && d.overdue===0)).to.eql(true)});"
+                  "pm.test(\"Итог по заявке\",()=>{pm.expect(Boolean(d.total===1 && d.by_status.done===1 && d.overdue===0)).to.eql(true)});"
                 ]
               }
             }
@@ -822,6 +1080,108 @@
     {
       "name": "Завершение сеанса",
       "item": [
+        {
+          "name": "Выход жителя",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "logout"
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{res}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "pm.test(\"Пустое тело\",()=>pm.expect(pm.response.text()).to.eql(\"\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Выход исполнителя",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "logout"
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{worker}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+                  "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
+                  "pm.test(\"Пустое тело\",()=>pm.expect(pm.response.text()).to.eql(\"\"));"
+                ]
+              }
+            }
+          ]
+        },
         {
           "name": "Выход диспетчера",
           "request": {
@@ -907,7 +1267,7 @@
                   "const v=pm.collectionVariables, id=k=>Number(v.get(k));",
                   "const body=pm.response.json(), d=body.data;",
                   "pm.test(\"Ошибка соответствует контракту\",()=>{pm.expect(body.error.code).to.eql(401);pm.expect(body.error.errors).to.be.an(\"object\");pm.expect(body).not.to.have.property(\"trace\")});",
-                  "if(pm.response.code===401){[\"disp\",\"adm\",\"trial\",\"trialPass\"].forEach(k=>v.unset(k));}"
+                  "if(pm.response.code===401){[\"disp\",\"adm\",\"trial\",\"trialPass\",\"worker\",\"res\",\"other\",\"second\"].forEach(k=>v.unset(k));}"
                 ]
               }
             }

@@ -19,7 +19,7 @@ class UsersController extends BaseApiController
         foreach (['phone','role','is_blocked'] as $key) {
             $value=\Yii::$app->request->get($key);
             if ($value===null) continue;
-            if (($key==='role' && !in_array($value,['admin','dispatcher'],true)) ||
+            if (($key==='role' && !in_array($value,User::ROLES,true)) ||
                 ($key==='is_blocked' && !in_array($value,['0','1'],true)) ||
                 ($key==='phone' && !preg_match('/^\+[0-9]{10,49}$/D',$value))) {
                 return $this->validationError([$key=>['Неверный фильтр']]);
@@ -55,13 +55,16 @@ class UsersController extends BaseApiController
         }
 
         $data = $this->bodyParams();
+        if (array_diff(array_keys($data), ['role','is_blocked','executor_id'])) {
+            return $this->validationError(['body'=>['Допустимы role, is_blocked и executor_id']]);
+        }
         $errors = [];
         $changed = false;
 
         if (array_key_exists('role', $data)) {
             $role = is_scalar($data['role']) ? trim((string) $data['role']) : '';
-            if (!in_array($role, ['admin', 'dispatcher'], true)) {
-                $errors['role'][] = 'Допустимы значения admin или dispatcher';
+            if (!in_array($role, User::ROLES, true)) {
+                $errors['role'][] = 'Недопустимая роль';
             } else {
                 $user->role = $role;
                 $changed = true;
@@ -85,6 +88,22 @@ class UsersController extends BaseApiController
             }
         }
 
+        if (array_key_exists('executor_id', $data)) {
+            $user->executor_id = $data['executor_id'];
+            $changed = true;
+        }
+        if ($user->role==='executor') {
+            $team=$user->executor_id;
+            if (!is_int($team) || $team<1 || !\app\components\Workflow::active($team)) {
+                if (!$user->is_blocked || array_key_exists('executor_id',$data) || !$team) {
+                    $errors['executor_id'][]='Требуется активная бригада';
+                }
+            }
+        } elseif (isset($data['executor_id'])) {
+            $errors['executor_id'][]='Бригаду назначают только исполнителю';
+        } else {
+            $user->executor_id=null;
+        }
         if ($errors) {
             return $this->validationError($errors);
         }
@@ -102,11 +121,7 @@ class UsersController extends BaseApiController
             return $this->errorResponse(500, 'Internal Server Error');
         }
 
-        return $this->data([
-            'id' => (int) $user->id,
-            'role' => $user->role,
-            'is_blocked' => (int) $user->is_blocked,
-        ]);
+        return $this->data($user->toApiArray());
     }
 
     public function actionDelete($id)

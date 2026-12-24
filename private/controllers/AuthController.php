@@ -9,16 +9,43 @@ class AuthController extends BaseApiController
 {
     public function actionRegister()
     {
+        return $this->createAccount(false);
+    }
+
+    public function actionStaff()
+    {
+        $this->requireAdmin();
+        return $this->createAccount(true);
+    }
+
+    private function createAccount(bool $staff)
+    {
         $data = $this->bodyParams();
+        $allowed = ['first_name','last_name','password','phone','role'];
+        if ($staff) $allowed = array_merge($allowed, ['position','executor_id','is_blocked']);
+        if (array_diff(array_keys($data), $allowed)) {
+            return $this->validationError(['body'=>['Недопустимые поля регистрации']]);
+        }
+        $role = array_key_exists('role',$data) ? $data['role'] : ($staff ? 'dispatcher' : 'resident');
+        if (!in_array($role, $staff ? ['dispatcher','executor'] : ['resident'], true)) {
+            return $this->validationError(['role'=>['Недопустимая роль при регистрации']]);
+        }
+        $blocked = $data['is_blocked'] ?? 0;
+        if (!in_array($blocked,[0,1],true)) return $this->validationError(['is_blocked'=>['Укажите 0 или 1']]);
+        $team = $data['executor_id'] ?? null;
+        if ($role==='executor' ? (!is_int($team) || $team<1 || !\app\components\Workflow::active($team)) : $team!==null) {
+            return $this->validationError(['executor_id'=>['Активная бригада нужна только исполнителю']]);
+        }
 
         $model = new User();
         $model->first_name = $this->scalarString($data, 'first_name');
         $model->last_name = $this->scalarString($data, 'last_name');
         $model->phone = $this->scalarString($data, 'phone');
-        $model->position = $this->scalarString($data, 'position');
+        $model->position = $staff ? $this->scalarString($data, 'position') : 'Житель';
         $model->password = $this->scalarString($data, 'password', false);
-        $model->role = 'dispatcher';
-        $model->is_blocked = 1;
+        $model->role = $role;
+        $model->executor_id = $team;
+        $model->is_blocked = $blocked;
         $model->auth_key = null;
 
         if (strlen($model->password)>72 || strpos($model->password,chr(0))!==false) {
@@ -37,7 +64,7 @@ class AuthController extends BaseApiController
             return $this->errorResponse(500, 'Internal Server Error');
         }
 
-        return $this->noContent();
+        return $this->data($model->toApiArray(), 201);
     }
 
     public function actionLogin()
@@ -76,7 +103,8 @@ class AuthController extends BaseApiController
         $user->updated_at = date('Y-m-d H:i:s');
         $user->save(false);
 
-        return $this->data(['token'=>$token,'role'=>$user->role,'id'=>(int)$user->id,
+        return $this->data(['token'=>$token,'role'=>$user->role,
+            'executor_id'=>$user->executor_id===null ? null : (int)$user->executor_id,'id'=>(int)$user->id,
             'expires_at'=>date('c',strtotime($user->token_until))]);
     }
 

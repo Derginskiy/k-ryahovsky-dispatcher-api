@@ -7,7 +7,7 @@ require __DIR__.'/vendor/yiisoft/yii2/Yii.php';
 $cfg = require __DIR__.'/config/db.php';
 $db = new PDO($cfg['dsn'], $cfg['username'], $cfg['password'], [PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
 if ($db->query('SHOW TABLES')->fetchColumn()!==false) {
-    throw new RuntimeException('Выберите пустую БД. Для версии 1.0 используйте sql/upgrade.sql.');
+    throw new RuntimeException('Выберите пустую БД. Для версии 2.0 используйте sql/upgrade.sql.');
 }
 $admin=getenv('UK_ADMIN_PASSWORD');
 $dispatcher=getenv('UK_DISPATCHER_PASSWORD');

@@ -7,10 +7,17 @@ use DateTime;
 
 class AppealQuery
 {
-    public static function build(array $params, $admin = false)
+    public static function restrictTo($query, $user)
+    {
+        if ($user->role === 'resident') $query->andWhere(['resident_id'=>$user->id]);
+        if ($user->role === 'executor') $query->andWhere(['executor_id'=>$user->executor_id]);
+        return $query;
+    }
+
+    public static function build(array $params, $user, $admin = false)
     {
         $errors = [];
-        $query = Appeal::find();
+        $query = self::restrictTo(Appeal::find(), $user);
 
         $status = self::stringParam($params, 'status');
         if ($status !== null && $status !== '') {

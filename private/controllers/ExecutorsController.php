@@ -8,7 +8,7 @@ class ExecutorsController extends BaseApiController
 {
     public function actionIndex()
     {
-        $this->currentUser();
+        $this->allow('dispatcher','admin');
 
         [$page, $perPage, $paginationError] = $this->paginationParams();
         if ($paginationError !== null) {
@@ -34,7 +34,7 @@ class ExecutorsController extends BaseApiController
 
     public function actionView($id)
     {
-        $this->currentUser();
+        $this->allow('dispatcher','admin');
         $executor = Executor::findOne($id);
         if (!$executor) {
             return $this->notFound('id', 'Исполнитель не найден');
@@ -88,7 +88,7 @@ class ExecutorsController extends BaseApiController
         }
 
         if ($model->status!=='active' && \app\models\Appeal::find()->where(
-            ['executor_id'=>$id,'status'=>['new','in_progress']])->exists()) {
+            ['executor_id'=>$id,'status'=>['new','in_progress','review','awaiting_confirmation']])->exists()) {
             return $this->validationError(['status'=>['Сначала передайте активные обращения']]);
         }
         $model->updated_at = date('Y-m-d H:i:s');
@@ -109,6 +109,9 @@ class ExecutorsController extends BaseApiController
 
         if (\app\models\Appeal::find()->where(['executor_id'=>$id])->exists()) {
             return $this->validationError(['id'=>['Бригада упоминается в обращении']]);
+        }
+        if (\app\models\User::find()->where(['executor_id'=>$id])->exists()) {
+            return $this->validationError(['id'=>['Бригада связана с учётной записью']]);
         }
         $model->delete();
         return $this->noContent();

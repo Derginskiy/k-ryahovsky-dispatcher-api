@@ -39,12 +39,12 @@ async function run(name) {
                 ', проверок ' + stats.assertions.total + ', ошибок ' + result.run.failures.length);
             if (result.run.failures.length) {
                 for (const f of result.run.failures) console.log(f.source?.name ?? 'Запрос', f.error?.name);
-                return fail(Error('Сверьте подключение, окружение и имя файла фотографии.'));
+                return fail(Error('Сверьте подключение, окружение и учётные записи.'));
             }
             ok();
         });
     });
 }
 (async () => {
-    for (const name of ['Quick', 'Full', 'Photo']) await run(name);
+    for (const name of ['Quick', 'Full', 'Roles']) await run(name);
 })().catch(err => {console.error(err.message); process.exitCode = 1;});

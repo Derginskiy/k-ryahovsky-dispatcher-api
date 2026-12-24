@@ -1,14 +1,14 @@
 {
   "collection": "Full",
-  "created": "2026-12-23T19:20:10.706Z",
-  "duration": 12284,
+  "created": "2026-12-23T20:53:08.801Z",
+  "duration": 10826,
   "requests": {
-    "total": 75,
+    "total": 74,
     "pending": 0,
     "failed": 0
   },
   "assertions": {
-    "total": 189,
+    "total": 187,
     "pending": 0,
     "failed": 0
   },
@@ -20,7 +20,7 @@
       "method": "GET",
       "endpoint": "{{baseUrl}}/",
       "http": 200,
-      "ms": 30,
+      "ms": 34,
       "tests": [
         {
           "name": "HTTP 200",
@@ -42,7 +42,7 @@
       "method": "GET",
       "endpoint": "{{baseUrl}}/houses?page=1&per_page=1",
       "http": 200,
-      "ms": 35,
+      "ms": 38,
       "tests": [
         {
           "name": "HTTP 200",
@@ -64,7 +64,7 @@
       "method": "GET",
       "endpoint": "{{baseUrl}}/appeal-types",
       "http": 200,
-      "ms": 77,
+      "ms": 35,
       "tests": [
         {
           "name": "HTTP 200",
@@ -86,7 +86,7 @@
       "method": "GET",
       "endpoint": "{{baseUrl}}/appeals",
       "http": 401,
-      "ms": 28,
+      "ms": 30,
       "tests": [
         {
           "name": "HTTP 401",
@@ -104,7 +104,7 @@
       "method": "GET",
       "endpoint": "{{baseUrl}}/houses/{{house}}",
       "http": 200,
-      "ms": 37,
+      "ms": 34,
       "tests": [
         {
           "name": "HTTP 200",
@@ -126,7 +126,7 @@
       "method": "GET",
       "endpoint": "{{baseUrl}}/houses?floors_from=1&floors_to=50&building_type=panel",
       "http": 200,
-      "ms": 87,
+      "ms": 34,
       "tests": [
         {
           "name": "HTTP 200",
@@ -148,7 +148,7 @@
       "method": "GET",
       "endpoint": "{{baseUrl}}/houses?floors_from=5&floors_to=2",
       "http": 422,
-      "ms": 85,
+      "ms": 28,
       "tests": [
         {
           "name": "HTTP 422",
@@ -170,7 +170,7 @@
       "method": "GET",
       "endpoint": "{{baseUrl}}/houses?page=1.5",
       "http": 422,
-      "ms": 35,
+      "ms": 29,
       "tests": [
         {
           "name": "HTTP 422",
@@ -188,7 +188,7 @@
       "method": "GET",
       "endpoint": "{{baseUrl}}/houses?per_page=101",
       "http": 422,
-      "ms": 32,
+      "ms": 31,
       "tests": [
         {
           "name": "HTTP 422",
@@ -206,7 +206,7 @@
       "method": "GET",
       "endpoint": "{{baseUrl}}/absent",
       "http": 404,
-      "ms": 30,
+      "ms": 32,
       "tests": [
         {
           "name": "HTTP 404",
@@ -224,7 +224,7 @@
       "method": "POST",
       "endpoint": "{{baseUrl}}/login",
       "http": 400,
-      "ms": 33,
+      "ms": 32,
       "tests": [
         {
           "name": "HTTP 400",
@@ -242,7 +242,7 @@
       "method": "POST",
       "endpoint": "{{baseUrl}}/login",
       "http": 415,
-      "ms": 40,
+      "ms": 38,
       "tests": [
         {
           "name": "HTTP 415",
@@ -260,7 +260,7 @@
       "method": "POST",
       "endpoint": "{{baseUrl}}/register",
       "http": 422,
-      "ms": 33,
+      "ms": 37,
       "tests": [
         {
           "name": "HTTP 422",
@@ -282,7 +282,7 @@
       "method": "OPTIONS",
       "endpoint": "{{baseUrl}}/appeals",
       "http": 200,
-      "ms": 35,
+      "ms": 30,
       "tests": [
         {
           "name": "HTTP 200",
@@ -300,7 +300,7 @@
       "method": "POST",
       "endpoint": "{{baseUrl}}/login",
       "http": 200,
-      "ms": 399,
+      "ms": 328,
       "tests": [
         {
           "name": "HTTP 200",
@@ -322,7 +322,7 @@
       "method": "POST",
       "endpoint": "{{baseUrl}}/login",
       "http": 200,
-      "ms": 336,
+      "ms": 329,
       "tests": [
         {
           "name": "HTTP 200",
@@ -344,7 +344,7 @@
       "method": "GET",
       "endpoint": "{{baseUrl}}/users",
       "http": 403,
-      "ms": 36,
+      "ms": 35,
       "tests": [
         {
           "name": "HTTP 403",
@@ -362,7 +362,7 @@
       "method": "GET",
       "endpoint": "{{baseUrl}}/executors?status=active",
       "http": 200,
-      "ms": 38,
+      "ms": 35,
       "tests": [
         {
           "name": "HTTP 200",
@@ -380,18 +380,22 @@
     },
     {
       "n": 19,
-      "name": "Регистрация стажёра",
+      "name": "Создание стажёра",
       "method": "POST",
-      "endpoint": "{{baseUrl}}/register",
-      "http": 204,
-      "ms": 634,
+      "endpoint": "{{baseUrl}}/users",
+      "http": 201,
+      "ms": 619,
       "tests": [
         {
-          "name": "HTTP 204",
+          "name": "HTTP 201",
           "ok": true
         },
         {
-          "name": "Пустое тело",
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Создание стажёра",
           "ok": true
         }
       ]
@@ -400,9 +404,9 @@
       "n": 20,
       "name": "Повтор телефона",
       "method": "POST",
-      "endpoint": "{{baseUrl}}/register",
+      "endpoint": "{{baseUrl}}/users",
       "http": 422,
-      "ms": 45,
+      "ms": 106,
       "tests": [
         {
           "name": "HTTP 422",
@@ -424,7 +428,7 @@
       "method": "POST",
       "endpoint": "{{baseUrl}}/login",
       "http": 401,
-      "ms": 47,
+      "ms": 46,
       "tests": [
         {
           "name": "HTTP 401",
@@ -464,7 +468,7 @@
       "method": "GET",
       "endpoint": "{{baseUrl}}/users/{{newUser}}",
       "http": 200,
-      "ms": 40,
+      "ms": 36,
       "tests": [
         {
           "name": "HTTP 200",
@@ -486,7 +490,7 @@
       "method": "PATCH",
       "endpoint": "{{baseUrl}}/users/{{newUser}}",
       "http": 200,
-      "ms": 44,
+      "ms": 48,
       "tests": [
         {
           "name": "HTTP 200",
@@ -508,7 +512,7 @@
       "method": "POST",
       "endpoint": "{{baseUrl}}/login",
       "http": 200,
-      "ms": 645,
+      "ms": 624,
       "tests": [
         {
           "name": "HTTP 200",
@@ -526,7 +530,7 @@
       "method": "PATCH",
       "endpoint": "{{baseUrl}}/users/{{newUser}}",
       "http": 200,
-      "ms": 68,
+      "ms": 40,
       "tests": [
         {
           "name": "HTTP 200",
@@ -548,7 +552,7 @@
       "method": "GET",
       "endpoint": "{{baseUrl}}/appeals",
       "http": 401,
-      "ms": 74,
+      "ms": 32,
       "tests": [
         {
           "name": "HTTP 401",
@@ -566,7 +570,7 @@
       "method": "DELETE",
       "endpoint": "{{baseUrl}}/users/{{newUser}}",
       "http": 204,
-      "ms": 55,
+      "ms": 38,
       "tests": [
         {
           "name": "HTTP 204",
@@ -584,7 +588,7 @@
       "method": "GET",
       "endpoint": "{{baseUrl}}/users/{{newUser}}",
       "http": 404,
-      "ms": 83,
+      "ms": 34,
       "tests": [
         {
           "name": "HTTP 404",
@@ -602,7 +606,7 @@
       "method": "PATCH",
       "endpoint": "{{baseUrl}}/users/{{admId}}",
       "http": 422,
-      "ms": 61,
+      "ms": 32,
       "tests": [
         {
           "name": "HTTP 422",
@@ -620,7 +624,7 @@
       "method": "POST",
       "endpoint": "{{baseUrl}}/houses",
       "http": 403,
-      "ms": 43,
+      "ms": 38,
       "tests": [
         {
           "name": "HTTP 403",
@@ -638,7 +642,7 @@
       "method": "POST",
       "endpoint": "{{baseUrl}}/houses",
       "http": 422,
-      "ms": 59,
+      "ms": 33,
       "tests": [
         {
           "name": "HTTP 422",
@@ -656,7 +660,7 @@
       "method": "POST",
       "endpoint": "{{baseUrl}}/houses",
       "http": 201,
-      "ms": 54,
+      "ms": 37,
       "tests": [
         {
           "name": "HTTP 201",
@@ -674,7 +678,7 @@
       "method": "POST",
       "endpoint": "{{baseUrl}}/houses",
       "http": 422,
-      "ms": 42,
+      "ms": 37,
       "tests": [
         {
           "name": "HTTP 422",
@@ -692,7 +696,7 @@
       "method": "PUT",
       "endpoint": "{{baseUrl}}/houses/{{temporary}}",
       "http": 200,
-      "ms": 52,
+      "ms": 35,
       "tests": [
         {
           "name": "HTTP 200",
@@ -714,7 +718,7 @@
       "method": "DELETE",
       "endpoint": "{{baseUrl}}/houses/{{temporary}}",
       "http": 204,
-      "ms": 69,
+      "ms": 49,
       "tests": [
         {
           "name": "HTTP 204",
@@ -732,7 +736,7 @@
       "method": "GET",
       "endpoint": "{{baseUrl}}/houses/{{temporary}}",
       "http": 404,
-      "ms": 33,
+      "ms": 35,
       "tests": [
         {
           "name": "HTTP 404",
@@ -768,7 +772,7 @@
       "method": "PATCH",
       "endpoint": "{{baseUrl}}/executors/{{busy}}",
       "http": 200,
-      "ms": 76,
+      "ms": 38,
       "tests": [
         {
           "name": "HTTP 200",
@@ -790,7 +794,7 @@
       "method": "GET",
       "endpoint": "{{baseUrl}}/executors/{{busy}}",
       "http": 200,
-      "ms": 51,
+      "ms": 39,
       "tests": [
         {
           "name": "HTTP 200",
@@ -812,7 +816,7 @@
       "method": "POST",
       "endpoint": "{{baseUrl}}/appeals",
       "http": 422,
-      "ms": 44,
+      "ms": 41,
       "tests": [
         {
           "name": "HTTP 422",
@@ -834,7 +838,7 @@
       "method": "POST",
       "endpoint": "{{baseUrl}}/appeals",
       "http": 422,
-      "ms": 88,
+      "ms": 37,
       "tests": [
         {
           "name": "HTTP 422",
@@ -856,7 +860,7 @@
       "method": "POST",
       "endpoint": "{{baseUrl}}/appeals",
       "http": 201,
-      "ms": 56,
+      "ms": 40,
       "tests": [
         {
           "name": "HTTP 201",
@@ -878,7 +882,7 @@
       "method": "GET",
       "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
       "http": 200,
-      "ms": 36,
+      "ms": 34,
       "tests": [
         {
           "name": "HTTP 200",
@@ -900,7 +904,7 @@
       "method": "PATCH",
       "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
       "http": 422,
-      "ms": 67,
+      "ms": 36,
       "tests": [
         {
           "name": "HTTP 422",
@@ -922,7 +926,7 @@
       "method": "DELETE",
       "endpoint": "{{baseUrl}}/houses/{{linkedHouse}}",
       "http": 422,
-      "ms": 83,
+      "ms": 36,
       "tests": [
         {
           "name": "HTTP 422",
@@ -940,7 +944,7 @@
       "method": "PATCH",
       "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
       "http": 422,
-      "ms": 53,
+      "ms": 37,
       "tests": [
         {
           "name": "HTTP 422",
@@ -958,7 +962,7 @@
       "method": "PATCH",
       "endpoint": "{{baseUrl}}/appeals/{{ticket}}/assign",
       "http": 422,
-      "ms": 43,
+      "ms": 37,
       "tests": [
         {
           "name": "HTTP 422",
@@ -976,7 +980,7 @@
       "method": "DELETE",
       "endpoint": "{{baseUrl}}/executors/{{busy}}",
       "http": 204,
-      "ms": 49,
+      "ms": 38,
       "tests": [
         {
           "name": "HTTP 204",
@@ -994,7 +998,7 @@
       "method": "PATCH",
       "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
       "http": 200,
-      "ms": 82,
+      "ms": 48,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1016,7 +1020,7 @@
       "method": "PUT",
       "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
       "http": 200,
-      "ms": 91,
+      "ms": 40,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1034,33 +1038,11 @@
     },
     {
       "n": 52,
-      "name": "Отсутствует файл",
-      "method": "POST",
-      "endpoint": "{{baseUrl}}/appeals/upload",
-      "http": 422,
-      "ms": 53,
-      "tests": [
-        {
-          "name": "HTTP 422",
-          "ok": true
-        },
-        {
-          "name": "Ошибка соответствует контракту",
-          "ok": true
-        },
-        {
-          "name": "Отсутствует файл",
-          "ok": true
-        }
-      ]
-    },
-    {
-      "n": 53,
       "name": "Назначение исполнителя",
       "method": "PATCH",
       "endpoint": "{{baseUrl}}/appeals/{{ticket}}/assign",
       "http": 200,
-      "ms": 63,
+      "ms": 39,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1077,12 +1059,12 @@
       ]
     },
     {
-      "n": 54,
+      "n": 53,
       "name": "Начало работы",
       "method": "PATCH",
       "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
       "http": 200,
-      "ms": 85,
+      "ms": 39,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1099,12 +1081,12 @@
       ]
     },
     {
-      "n": 55,
+      "n": 54,
       "name": "Поиск своей записи",
       "method": "GET",
       "endpoint": "{{baseUrl}}/appeals?search={{stamp}}&status=in_progress&executor_id={{crew}}",
       "http": 200,
-      "ms": 37,
+      "ms": 36,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1121,12 +1103,12 @@
       ]
     },
     {
-      "n": 56,
+      "n": 55,
       "name": "Некорректный календарный день",
       "method": "GET",
       "endpoint": "{{baseUrl}}/appeals?date_from=2026-02-30",
       "http": 422,
-      "ms": 78,
+      "ms": 37,
       "tests": [
         {
           "name": "HTTP 422",
@@ -1139,12 +1121,12 @@
       ]
     },
     {
-      "n": 57,
+      "n": 56,
       "name": "Просроченная очередь",
       "method": "GET",
       "endpoint": "{{baseUrl}}/appeals?overdue=1",
       "http": 200,
-      "ms": 81,
+      "ms": 48,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1161,12 +1143,12 @@
       ]
     },
     {
-      "n": 58,
+      "n": 57,
       "name": "Доступ только администратору",
       "method": "GET",
       "endpoint": "{{baseUrl}}/admin/appeals",
       "http": 403,
-      "ms": 77,
+      "ms": 34,
       "tests": [
         {
           "name": "HTTP 403",
@@ -1179,12 +1161,12 @@
       ]
     },
     {
-      "n": 59,
+      "n": 58,
       "name": "Отбор по автору и каналу",
       "method": "GET",
       "endpoint": "{{baseUrl}}/admin/appeals?source=phone&created_by={{dispId}}&search={{stamp}}",
       "http": 200,
-      "ms": 65,
+      "ms": 37,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1201,12 +1183,12 @@
       ]
     },
     {
-      "n": 60,
+      "n": 59,
       "name": "Без результата закрыть нельзя",
       "method": "PATCH",
       "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
       "http": 422,
-      "ms": 42,
+      "ms": 36,
       "tests": [
         {
           "name": "HTTP 422",
@@ -1223,12 +1205,12 @@
       ]
     },
     {
-      "n": 61,
+      "n": 60,
       "name": "Завершение работ",
       "method": "PATCH",
       "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
       "http": 200,
-      "ms": 79,
+      "ms": 37,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1245,12 +1227,12 @@
       ]
     },
     {
-      "n": 62,
+      "n": 61,
       "name": "Запрет отмены выполненной заявки",
       "method": "DELETE",
       "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
       "http": 422,
-      "ms": 71,
+      "ms": 41,
       "tests": [
         {
           "name": "HTTP 422",
@@ -1263,12 +1245,12 @@
       ]
     },
     {
-      "n": 63,
+      "n": 62,
       "name": "Хронология действий",
       "method": "GET",
       "endpoint": "{{baseUrl}}/appeals/{{ticket}}/history",
       "http": 200,
-      "ms": 60,
+      "ms": 35,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1285,12 +1267,12 @@
       ]
     },
     {
-      "n": 64,
+      "n": 63,
       "name": "Контрольная сводка",
       "method": "GET",
       "endpoint": "{{baseUrl}}/appeals/summary?search={{stamp}}",
       "http": 200,
-      "ms": 88,
+      "ms": 37,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1307,12 +1289,12 @@
       ]
     },
     {
-      "n": 65,
+      "n": 64,
       "name": "Карточка защищена после закрытия",
       "method": "PATCH",
       "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
       "http": 422,
-      "ms": 39,
+      "ms": 38,
       "tests": [
         {
           "name": "HTTP 422",
@@ -1325,12 +1307,12 @@
       ]
     },
     {
-      "n": 66,
+      "n": 65,
       "name": "Возврат администратором",
       "method": "PATCH",
       "endpoint": "{{baseUrl}}/admin/appeals/{{ticket}}",
       "http": 200,
-      "ms": 53,
+      "ms": 45,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1347,12 +1329,12 @@
       ]
     },
     {
-      "n": 67,
+      "n": 66,
       "name": "Сохранение результата в истории",
       "method": "GET",
       "endpoint": "{{baseUrl}}/appeals/{{ticket}}/history",
       "http": 200,
-      "ms": 94,
+      "ms": 47,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1369,12 +1351,12 @@
       ]
     },
     {
-      "n": 68,
+      "n": 67,
       "name": "Отклонение с причиной",
       "method": "PATCH",
       "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
       "http": 200,
-      "ms": 45,
+      "ms": 41,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1391,12 +1373,12 @@
       ]
     },
     {
-      "n": 69,
+      "n": 68,
       "name": "Новая заявка для отмены",
       "method": "POST",
       "endpoint": "{{baseUrl}}/appeals",
       "http": 201,
-      "ms": 55,
+      "ms": 73,
       "tests": [
         {
           "name": "HTTP 201",
@@ -1409,12 +1391,30 @@
       ]
     },
     {
-      "n": 70,
+      "n": 69,
       "name": "Отмена без удаления",
       "method": "DELETE",
       "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
       "http": 204,
-      "ms": 51,
+      "ms": 41,
+      "tests": [
+        {
+          "name": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Пустое тело",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 70,
+      "name": "Повтор отмены",
+      "method": "DELETE",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
+      "http": 204,
+      "ms": 37,
       "tests": [
         {
           "name": "HTTP 204",
@@ -1428,29 +1428,11 @@
     },
     {
       "n": 71,
-      "name": "Повтор отмены",
-      "method": "DELETE",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
-      "http": 204,
-      "ms": 84,
-      "tests": [
-        {
-          "name": "HTTP 204",
-          "ok": true
-        },
-        {
-          "name": "Пустое тело",
-          "ok": true
-        }
-      ]
-    },
-    {
-      "n": 72,
       "name": "История сохранена",
       "method": "GET",
       "endpoint": "{{baseUrl}}/appeals/{{ticket}}/history",
       "http": 200,
-      "ms": 52,
+      "ms": 39,
       "tests": [
         {
           "name": "HTTP 200",
@@ -1467,12 +1449,30 @@
       ]
     },
     {
-      "n": 73,
+      "n": 72,
       "name": "Выход администратора",
       "method": "POST",
       "endpoint": "{{baseUrl}}/logout",
       "http": 204,
-      "ms": 100,
+      "ms": 38,
+      "tests": [
+        {
+          "name": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Пустое тело",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 73,
+      "name": "Выход диспетчера",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/logout",
+      "http": 204,
+      "ms": 34,
       "tests": [
         {
           "name": "HTTP 204",
@@ -1486,29 +1486,11 @@
     },
     {
       "n": 74,
-      "name": "Выход диспетчера",
-      "method": "POST",
-      "endpoint": "{{baseUrl}}/logout",
-      "http": 204,
-      "ms": 37,
-      "tests": [
-        {
-          "name": "HTTP 204",
-          "ok": true
-        },
-        {
-          "name": "Пустое тело",
-          "ok": true
-        }
-      ]
-    },
-    {
-      "n": 75,
       "name": "Старый токен недействителен",
       "method": "GET",
       "endpoint": "{{baseUrl}}/appeals",
       "http": 401,
-      "ms": 35,
+      "ms": 34,
       "tests": [
         {
           "name": "HTTP 401",

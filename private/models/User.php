@@ -7,6 +7,7 @@ use yii\db\ActiveRecord;
 
 class User extends ActiveRecord
 {
+    public const ROLES = ['admin','dispatcher','executor','resident'];
     public $password;
 
     public static function tableName()
@@ -43,7 +44,7 @@ class User extends ActiveRecord
                 'pattern' => '/^(?=.*[A-Za-z])(?=.*\d).{6,}$/',
                 'message' => 'Не менее 6 символов, цифры и латинские буквы',
             ],
-            [['role'], 'in', 'range' => ['admin', 'dispatcher'], 'message' => 'Недопустимая роль'],
+            [['role'], 'in', 'range' => self::ROLES, 'message' => 'Недопустимая роль'],
             [['is_blocked'], 'integer'],
         ];
     }
@@ -67,6 +68,7 @@ class User extends ActiveRecord
             'phone' => $this->phone,
             'position' => $this->position,
             'role' => $this->role,
+            'executor_id' => $this->executor_id === null ? null : (int)$this->executor_id,
             'is_blocked' => (int) $this->is_blocked,
         ];
     }

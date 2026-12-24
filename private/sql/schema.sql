@@ -1,21 +1,3 @@
-CREATE TABLE IF NOT EXISTS users (
-    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    first_name VARCHAR(150) NOT NULL,
-    last_name VARCHAR(150) NOT NULL,
-    phone VARCHAR(50) NOT NULL,
-    position VARCHAR(150) NOT NULL,
-    password_hash VARCHAR(255) NOT NULL,
-    role VARCHAR(20) NOT NULL DEFAULT 'dispatcher',
-    is_blocked TINYINT(1) NOT NULL DEFAULT 1,
-    auth_key VARCHAR(128) NULL DEFAULT NULL,
-    token_until DATETIME NULL,
-    created_at DATETIME NOT NULL,
-    updated_at DATETIME NULL DEFAULT NULL,
-    PRIMARY KEY (id),
-    UNIQUE KEY uq_users_phone (phone),
-    UNIQUE KEY uq_users_auth_key (auth_key)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
 CREATE TABLE IF NOT EXISTS houses (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     address VARCHAR(250) NOT NULL,
@@ -51,6 +33,26 @@ CREATE TABLE IF NOT EXISTS executors (
     UNIQUE KEY uq_executors_name (name)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS users (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    first_name VARCHAR(150) NOT NULL,
+    last_name VARCHAR(150) NOT NULL,
+    phone VARCHAR(50) NOT NULL,
+    position VARCHAR(150) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    executor_id INT UNSIGNED NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'resident',
+    is_blocked TINYINT(1) NOT NULL DEFAULT 1,
+    auth_key VARCHAR(128) NULL DEFAULT NULL,
+    token_until DATETIME NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NULL DEFAULT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_users_phone (phone),
+    CONSTRAINT fk_user_team FOREIGN KEY (executor_id) REFERENCES executors(id),
+    UNIQUE KEY uq_users_auth_key (auth_key)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS appeals (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     house_id INT UNSIGNED NOT NULL,
@@ -61,12 +63,12 @@ CREATE TABLE IF NOT EXISTS appeals (
     applicant_name VARCHAR(150) NOT NULL,
     applicant_phone VARCHAR(50) NOT NULL,
     description VARCHAR(2000) NOT NULL,
-    status VARCHAR(20) NOT NULL DEFAULT 'new',
+    status VARCHAR(32) NOT NULL DEFAULT 'new',
     executor_id INT UNSIGNED NULL DEFAULT NULL,
     deadline_at DATETIME NOT NULL,
     completed_at DATETIME NULL DEFAULT NULL,
     result VARCHAR(1000) NULL,
-    photo_path VARCHAR(255) NULL DEFAULT NULL,
+    resident_id INT UNSIGNED NULL,
     created_by INT UNSIGNED NULL DEFAULT NULL,
     created_at DATETIME NOT NULL,
     updated_at DATETIME NULL DEFAULT NULL,
@@ -78,6 +80,7 @@ CREATE TABLE IF NOT EXISTS appeals (
     KEY idx_appeals_executor (executor_id),
     KEY idx_appeals_created_at (created_at),
     KEY idx_appeals_deadline (deadline_at),
+    CONSTRAINT fk_resident FOREIGN KEY (resident_id) REFERENCES users(id),
     CONSTRAINT fk_appeals_house FOREIGN KEY (house_id) REFERENCES houses (id) ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT fk_appeals_type FOREIGN KEY (type_id) REFERENCES appeal_types (id) ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT fk_appeals_executor FOREIGN KEY (executor_id) REFERENCES executors (id) ON DELETE SET NULL ON UPDATE CASCADE,
@@ -88,9 +91,11 @@ CREATE TABLE IF NOT EXISTS appeal_events (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
     appeal_id INT UNSIGNED NOT NULL,
     actor_id INT UNSIGNED NOT NULL,
+    actor_role VARCHAR(20) NOT NULL,
+    reason VARCHAR(1000) NULL,
     action VARCHAR(24) NOT NULL,
     result VARCHAR(1000) NULL,
-    status VARCHAR(20) NOT NULL,
+    status VARCHAR(32) NOT NULL,
     priority VARCHAR(20) NOT NULL,
     executor_id INT UNSIGNED NULL,
     deadline_at DATETIME NOT NULL,
@@ -99,14 +104,4 @@ CREATE TABLE IF NOT EXISTS appeal_events (
     CONSTRAINT fk_event_appeal FOREIGN KEY (appeal_id) REFERENCES appeals(id),
     CONSTRAINT fk_event_user FOREIGN KEY (actor_id) REFERENCES users(id),
     CONSTRAINT fk_event_executor FOREIGN KEY (executor_id) REFERENCES executors(id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-ALTER TABLE appeal_events ADD COLUMN IF NOT EXISTS result VARCHAR(1000) NULL;
-
-CREATE TABLE IF NOT EXISTS appeal_photos (
-    appeal_id INT UNSIGNED NOT NULL PRIMARY KEY,
-    mime VARCHAR(16) NOT NULL,
-    content MEDIUMBLOB NOT NULL,
-    created_at DATETIME NOT NULL,
-    CONSTRAINT fk_photo_appeal FOREIGN KEY (appeal_id) REFERENCES appeals(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -67,7 +67,6 @@ return [
                 'POST logout' => 'auth/logout',
                 'GET appeals/summary' => 'appeals/summary',
                 'GET appeals/<id:\d+>/history' => 'appeals/history',
-                'GET appeals/<id:\d+>/photo' => 'appeals/photo',
 
                 'GET houses' => 'houses/index',
                 'POST houses' => 'houses/create',
@@ -85,7 +84,8 @@ return [
 
                 'GET appeals' => 'appeals/index',
                 'POST appeals' => 'appeals/create',
-                'POST appeals/upload' => 'appeals/upload',
+                'PATCH appeals/<id:\d+>/confirm' => 'appeals/confirm',
+                'PATCH appeals/<id:\d+>/return' => 'appeals/return',
                 'PATCH appeals/<id:\d+>/status' => 'appeals/status',
                 'PATCH appeals/<id:\d+>/assign' => 'appeals/assign',
                 'GET appeals/<id:\d+>' => 'appeals/view',
@@ -95,6 +95,7 @@ return [
                 'GET admin/appeals' => 'admin-appeals/index',
                 'PATCH admin/appeals/<id:\d+>' => 'admin-appeals/update',
 
+                'POST users' => 'auth/staff',
                 'GET users' => 'users/index',
                 'GET users/<id:\d+>' => 'users/view',
                 'PATCH users/<id:\d+>' => 'users/update',

@@ -1,14 +1,14 @@
 {
   "collection": "Quick",
-  "created": "2026-12-23T19:19:58.413Z",
-  "duration": 2839,
+  "created": "2026-12-23T20:52:57.974Z",
+  "duration": 4906,
   "requests": {
-    "total": 19,
+    "total": 26,
     "pending": 0,
     "failed": 0
   },
   "assertions": {
-    "total": 52,
+    "total": 72,
     "pending": 0,
     "failed": 0
   },
@@ -20,7 +20,7 @@
       "method": "GET",
       "endpoint": "{{baseUrl}}/",
       "http": 200,
-      "ms": 62,
+      "ms": 64,
       "tests": [
         {
           "name": "HTTP 200",
@@ -42,7 +42,7 @@
       "method": "GET",
       "endpoint": "{{baseUrl}}/houses?page=1&per_page=1",
       "http": 200,
-      "ms": 43,
+      "ms": 40,
       "tests": [
         {
           "name": "HTTP 200",
@@ -64,7 +64,7 @@
       "method": "GET",
       "endpoint": "{{baseUrl}}/appeal-types",
       "http": 200,
-      "ms": 34,
+      "ms": 35,
       "tests": [
         {
           "name": "HTTP 200",
@@ -86,7 +86,7 @@
       "method": "GET",
       "endpoint": "{{baseUrl}}/appeals",
       "http": 401,
-      "ms": 34,
+      "ms": 48,
       "tests": [
         {
           "name": "HTTP 401",
@@ -104,7 +104,7 @@
       "method": "POST",
       "endpoint": "{{baseUrl}}/login",
       "http": 200,
-      "ms": 336,
+      "ms": 326,
       "tests": [
         {
           "name": "HTTP 200",
@@ -122,11 +122,55 @@
     },
     {
       "n": 6,
+      "name": "Вход • житель",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/login",
+      "http": 200,
+      "ms": 627,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Вход • житель",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "name": "Вход • исполнитель",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/login",
+      "http": 200,
+      "ms": 622,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Вход • исполнитель",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 8,
       "name": "Ограничение прав",
       "method": "GET",
       "endpoint": "{{baseUrl}}/users",
       "http": 403,
-      "ms": 70,
+      "ms": 48,
       "tests": [
         {
           "name": "HTTP 403",
@@ -139,12 +183,12 @@
       ]
     },
     {
-      "n": 7,
+      "n": 9,
       "name": "Активные бригады",
       "method": "GET",
       "endpoint": "{{baseUrl}}/executors?status=active",
       "http": 200,
-      "ms": 43,
+      "ms": 40,
       "tests": [
         {
           "name": "HTTP 200",
@@ -161,12 +205,12 @@
       ]
     },
     {
-      "n": 8,
-      "name": "Срочная заявка на 24 часа",
+      "n": 10,
+      "name": "Заявка жителя",
       "method": "POST",
       "endpoint": "{{baseUrl}}/appeals",
       "http": 201,
-      "ms": 58,
+      "ms": 46,
       "tests": [
         {
           "name": "HTTP 201",
@@ -177,62 +221,18 @@
           "ok": true
         },
         {
-          "name": "Срочная заявка на 24 часа",
-          "ok": true
-        }
-      ]
-    },
-    {
-      "n": 9,
-      "name": "Чтение карточки",
-      "method": "GET",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
-      "http": 200,
-      "ms": 62,
-      "tests": [
-        {
-          "name": "HTTP 200",
-          "ok": true
-        },
-        {
-          "name": "Получены данные",
-          "ok": true
-        },
-        {
-          "name": "Чтение карточки",
-          "ok": true
-        }
-      ]
-    },
-    {
-      "n": 10,
-      "name": "Нет бригады для начала работ",
-      "method": "PATCH",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
-      "http": 422,
-      "ms": 61,
-      "tests": [
-        {
-          "name": "HTTP 422",
-          "ok": true
-        },
-        {
-          "name": "Ошибка соответствует контракту",
-          "ok": true
-        },
-        {
-          "name": "Нет бригады для начала работ",
+          "name": "Заявка жителя",
           "ok": true
         }
       ]
     },
     {
       "n": 11,
-      "name": "Назначение исполнителя",
-      "method": "PATCH",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/assign",
+      "name": "Мои заявки",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/appeals?search={{stamp}}",
       "http": 200,
-      "ms": 44,
+      "ms": 40,
       "tests": [
         {
           "name": "HTTP 200",
@@ -243,18 +243,18 @@
           "ok": true
         },
         {
-          "name": "Назначение исполнителя",
+          "name": "Мои заявки",
           "ok": true
         }
       ]
     },
     {
       "n": 12,
-      "name": "Начало работы",
-      "method": "PATCH",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
+      "name": "Новые заявки у диспетчера",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/appeals?status=new&search={{stamp}}",
       "http": 200,
-      "ms": 42,
+      "ms": 36,
       "tests": [
         {
           "name": "HTTP 200",
@@ -265,18 +265,18 @@
           "ok": true
         },
         {
-          "name": "Начало работы",
+          "name": "Новые заявки у диспетчера",
           "ok": true
         }
       ]
     },
     {
       "n": 13,
-      "name": "Поиск своей записи",
-      "method": "GET",
-      "endpoint": "{{baseUrl}}/appeals?search={{stamp}}&status=in_progress&executor_id={{crew}}",
+      "name": "Диспетчер назначает бригаду",
+      "method": "PATCH",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/assign",
       "http": 200,
-      "ms": 63,
+      "ms": 38,
       "tests": [
         {
           "name": "HTTP 200",
@@ -287,18 +287,18 @@
           "ok": true
         },
         {
-          "name": "Поиск своей записи",
+          "name": "Диспетчер назначает бригаду",
           "ok": true
         }
       ]
     },
     {
       "n": 14,
-      "name": "Завершение работ",
-      "method": "PATCH",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
+      "name": "Очередь исполнителя",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/appeals?search={{stamp}}",
       "http": 200,
-      "ms": 41,
+      "ms": 37,
       "tests": [
         {
           "name": "HTTP 200",
@@ -309,34 +309,126 @@
           "ok": true
         },
         {
-          "name": "Завершение работ",
+          "name": "Очередь исполнителя",
           "ok": true
         }
       ]
     },
     {
       "n": 15,
-      "name": "Запрет отмены выполненной заявки",
-      "method": "DELETE",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
-      "http": 422,
-      "ms": 36,
+      "name": "Исполнитель начинает работу",
+      "method": "PATCH",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
+      "http": 200,
+      "ms": 38,
       "tests": [
         {
-          "name": "HTTP 422",
+          "name": "HTTP 200",
           "ok": true
         },
         {
-          "name": "Ошибка соответствует контракту",
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Исполнитель начинает работу",
           "ok": true
         }
       ]
     },
     {
       "n": 16,
-      "name": "Хронология действий",
+      "name": "Исполнитель сообщает результат",
+      "method": "PATCH",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
+      "http": 200,
+      "ms": 40,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Исполнитель сообщает результат",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "name": "Очередь на проверку",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/history",
+      "endpoint": "{{baseUrl}}/appeals?status=review&search={{stamp}}",
+      "http": 200,
+      "ms": 40,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Очередь на проверку",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "name": "Диспетчер проверил результат",
+      "method": "PATCH",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/status",
+      "http": 200,
+      "ms": 47,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Диспетчер проверил результат",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "name": "Житель видит результат",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}",
+      "http": 200,
+      "ms": 35,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Житель видит результат",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "name": "Житель подтверждает выполнение",
+      "method": "PATCH",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/confirm",
       "http": 200,
       "ms": 43,
       "tests": [
@@ -349,18 +441,18 @@
           "ok": true
         },
         {
-          "name": "Хронология действий",
+          "name": "Житель подтверждает выполнение",
           "ok": true
         }
       ]
     },
     {
-      "n": 17,
-      "name": "Контрольная сводка",
+      "n": 21,
+      "name": "Хронология по ролям",
       "method": "GET",
-      "endpoint": "{{baseUrl}}/appeals/summary?search={{stamp}}",
+      "endpoint": "{{baseUrl}}/appeals/{{ticket}}/history",
       "http": 200,
-      "ms": 33,
+      "ms": 46,
       "tests": [
         {
           "name": "HTTP 200",
@@ -371,18 +463,40 @@
           "ok": true
         },
         {
-          "name": "Контрольная сводка",
+          "name": "Хронология по ролям",
           "ok": true
         }
       ]
     },
     {
-      "n": 18,
-      "name": "Выход диспетчера",
+      "n": 22,
+      "name": "Итог по заявке",
+      "method": "GET",
+      "endpoint": "{{baseUrl}}/appeals/summary?search={{stamp}}",
+      "http": 200,
+      "ms": 34,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Получены данные",
+          "ok": true
+        },
+        {
+          "name": "Итог по заявке",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "name": "Выход жителя",
       "method": "POST",
       "endpoint": "{{baseUrl}}/logout",
       "http": 204,
-      "ms": 46,
+      "ms": 43,
       "tests": [
         {
           "name": "HTTP 204",
@@ -395,12 +509,48 @@
       ]
     },
     {
-      "n": 19,
+      "n": 24,
+      "name": "Выход исполнителя",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/logout",
+      "http": 204,
+      "ms": 42,
+      "tests": [
+        {
+          "name": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Пустое тело",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "name": "Выход диспетчера",
+      "method": "POST",
+      "endpoint": "{{baseUrl}}/logout",
+      "http": 204,
+      "ms": 37,
+      "tests": [
+        {
+          "name": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Пустое тело",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "n": 26,
       "name": "Старый токен недействителен",
       "method": "GET",
       "endpoint": "{{baseUrl}}/appeals",
       "http": 401,
-      "ms": 32,
+      "ms": 33,
       "tests": [
         {
           "name": "HTTP 401",

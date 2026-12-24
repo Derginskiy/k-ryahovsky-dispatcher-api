@@ -9,15 +9,10 @@ class Appeal extends ActiveRecord
 {
     public const PRIORITIES = ['emergency', 'urgent', 'planned'];
     public const SOURCES = ['phone', 'portal', 'in_person', 'emergency_service'];
-    public const STATUSES = ['new', 'in_progress', 'done', 'rejected', 'canceled'];
+    public const STATUSES = ['new', 'in_progress', 'review', 'awaiting_confirmation', 'done', 'rejected', 'canceled'];
 
-    public const TRANSITIONS = [
-        'new' => ['in_progress', 'rejected', 'canceled'],
-        'in_progress' => ['done', 'rejected', 'canceled'],
-        'done' => [],
-        'rejected' => [],
-        'canceled' => [],
-    ];
+    public const CLOSED = ['done','rejected','canceled'];
+    public const OPEN = ['new','in_progress','review','awaiting_confirmation'];
 
     public static function tableName()
     {
@@ -83,12 +78,12 @@ class Appeal extends ActiveRecord
 
     public function isClosed(): bool
     {
-        return in_array($this->status, ['done', 'rejected', 'canceled'], true);
+        return in_array($this->status, self::CLOSED, true);
     }
 
     public function isOverdue()
     {
-        if (in_array($this->status, ['done', 'rejected', 'canceled'], true)) {
+        if (in_array($this->status, self::CLOSED, true)) {
             return false;
         }
         return !empty($this->deadline_at) && date('Y-m-d H:i:s') > $this->deadline_at;
@@ -118,7 +113,7 @@ class Appeal extends ActiveRecord
             'executor_id' => $this->executor_id === null ? null : (int) $this->executor_id,
             'deadline_at' => self::formatDate($this->deadline_at),
             'completed_at' => self::formatDate($this->completed_at),
-            'photo_path' => $this->photo_path,
+            'resident_id' => $this->resident_id===null ? null : (int)$this->resident_id,
             'result' => $this->result,
             'created_by' => $this->created_by === null ? null : (int) $this->created_by,
             'created_at' => self::formatDate($this->created_at),
